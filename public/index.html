@@ -2175,6 +2175,39 @@ html.lv-nohw :is(.hq-track,.pk-track,.hq-qc-nav,.pk-qc-nav,.pk-qc-hint,.hq-qc-hi
 .lv-empty{cursor:default !important}.lv-empty .lb-club,.lv-empty .lb-pod-score small{display:none}.lv-empty .bl-av{opacity:.55}
 .lv-legal{display:flex;gap:24px;margin:0}.y-foot-row{flex-wrap:wrap}@media (max-width:767px){.lv-legal{justify-content:center;width:100%}}
 .lb-arena .lv-p{order:50}
+.evp-p.up{height:auto;aspect-ratio:1200/820;background:#101114}
+.bl-app .evp-p.up > img{position:static;display:block;width:100%;height:100%;object-fit:cover}
+@media (min-width:768px) and (max-width:1263px){.evp-g:has(.evp-p.up) .evp-p{height:auto;aspect-ratio:1200/820}}
+.bl-app :is(.tp-card.has-im,.tp-card.no-im){overflow:hidden}
+.hm-tp-f:not(:has(img)){display:none}
+.tp-card-im{display:block;margin:-26px -24px 4px;aspect-ratio:1200/820;background:#26272C}
+.bl-app .tp-card-im img,.bl-app .tp-hero-im img,.bl-app .hm-tp-im img{display:block;width:100%;height:100%;max-width:none;object-fit:cover}
+.tp-card:not(:has(.tp-card-q)) .tp-card-go{margin-top:auto}
+@media (min-width:600px) and (max-width:1000px){
+.bl-app .tp-card.has-im{position:relative;min-height:244px;padding-left:336px}
+.tp-card.has-im .tp-card-im{position:absolute;left:24px;top:24px;width:288px;margin:0;border-radius:18px;overflow:hidden}
+}
+/* 同一排有的话题有图、有的没有：没有的用大队徽补上，三张卡才会对齐 */
+.tp-card-im.ph{display:none}
+@media (min-width:1001px){
+.tp-card-im.ph{display:flex;align-items:center;justify-content:center}
+.tp-card-im.ph .lg,.tp-card-im.ph .ch{display:grid;place-items:center;width:112px;height:112px;border-radius:999px;background:#FFFFFF}
+.tp-card-im.ph .lg:not(:first-child),.tp-card-im.ph .lg ~ .lg{margin-left:-20px;box-shadow:0 0 0 6px #26272C}
+.bl-app .tp-card-im.ph .lg img{width:78px;height:78px;object-fit:contain}
+.tp-card-im.ph .ch{background:#FFE000;color:#101114}.tp-card-im.ph .ch svg{width:52px;height:52px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tp-card.no-im .tp-card-k .lg,.tp-card.no-im .tp-card-k .ch{display:none}
+}
+@media (max-width:599px){.tp-card-im{margin:-18px -18px 4px}}
+.tp-hero-im{display:block;aspect-ratio:1200/820;border-radius:20px;overflow:hidden;background:#26272C}
+@media (min-width:768px){
+.tp-hero.has-im{min-height:304px;padding-right:408px}
+.tp-hero.has-im .tp-hero-im{position:absolute;right:36px;top:50%;width:340px;transform:translateY(-50%)}
+.tp-hero.has-im .tp-meta{margin-top:auto}
+.bl-app .tp-hero.has-im .tp-h1{font-size:34px;line-height:46px}
+}
+@media (max-width:767px){.tp-hero-im{margin:-24px -18px 4px;border-radius:20px 20px 0 0}}
+.hm-tp-im{flex:none;display:block;width:112px;aspect-ratio:1200/820;border-radius:14px;overflow:hidden;background:#101114}
+@media (max-width:767px){.hm-tp-im{width:92px;border-radius:12px}}
 .bl-app .lv-legal a{display:inline-flex;align-items:center;min-height:40px;font-family:"Noto Sans SC",sans-serif;font-size:14px;color:#A1A1AA;text-decoration:underline;text-underline-offset:4px}
 </style>
 </head>
@@ -2429,7 +2462,7 @@ html.lv-nohw :is(.hq-track,.pk-track,.hq-qc-nav,.pk-qc-nav,.pk-qc-hint,.hq-qc-hi
 
 <sc-for list="{{ tpCards }}" as="t" hint-placeholder-count="3">
 <a class="hm-tp-r" href="{{ t.href }}">
-<span class="hm-tp-ic"><sc-if value="{{ t.hasLogos }}" hint-placeholder-val="{{ true }}"><sc-for list="{{ t.logos }}" as="g" hint-placeholder-count="1"><img src="{{ g.src }}" alt=""></sc-for></sc-if><sc-if value="{{ t.noLogos }}" hint-placeholder-val="{{ false }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg></sc-if></span>
+<sc-if value="{{ t.hasIm }}"><span class="hm-tp-im"><img src="{{ t.ims }}" alt="" loading="lazy"></span></sc-if><sc-if value="{{ t.noIm }}"><span class="hm-tp-ic"><sc-if value="{{ t.hasLogos }}" hint-placeholder-val="{{ true }}"><sc-for list="{{ t.logos }}" as="g" hint-placeholder-count="1"><img src="{{ g.src }}" alt=""></sc-for></sc-if><sc-if value="{{ t.noLogos }}" hint-placeholder-val="{{ false }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg></sc-if></span></sc-if>
 <span class="hm-tp-b"><b>{{ t.title }}</b><span class="hm-tp-m"><span class="hm-tp-f" aria-hidden="true"><sc-for list="{{ t.faces }}" as="f" hint-placeholder-count="3"><img src="{{ f.img }}" alt=""></sc-for></span>{{ t.n }} 条看法</span></span>
 <span class="hm-tp-go"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span>
 </a>
@@ -3702,7 +3735,7 @@ class Component extends DCLogic {
       const hot = all.slice().sort((a, b) => b.likesN - a.likesN);
       const top = hot[0] || null;
       const logos = (t.logos || []).filter((c) => LG[c]).slice(0, 2).map((c) => ({ src: LG[c] }));
-      return { id: t.id, no: i + 1, title: t.title, desc: t.desc, n: t.n || 0, logos, hasLogos: logos.length > 0, noLogos: !logos.length, href: L.Topic + '#' + t.id,
+      return { id: t.id, no: i + 1, title: t.title, desc: t.desc, n: t.n || 0, im: BLL.pic(t.img), ims: BLL.pic(t.img, 1), hasIm: !!t.img, noIm: !t.img, phIm: !t.img && ((this.WEEK || {}).topics || []).slice(0, 3).some((x) => x.img), imCl: t.img ? 'has-im' : ((this.WEEK || {}).topics || []).slice(0, 3).some((x) => x.img) ? 'no-im' : '', logos, hasLogos: logos.length > 0, noLogos: !logos.length, href: L.Topic + '#' + t.id,
         faces: hot.slice(0, 3).map((c) => ({ img: c.avImg, cl: c.avCl })), hasTop: !!top, topName: top ? top.name : '', topText: top ? top.text : '', topImg: top ? top.avImg : '', topCl: top ? top.avCl : '', topLikes: top ? top.likesN : 0 };
     });
   }

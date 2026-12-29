@@ -83,7 +83,22 @@ td .row{flex-wrap:nowrap}
 .toast{position:fixed;left:50%;bottom:28px;z-index:60;transform:translateX(-50%);max-width:92vw;padding:12px 20px;border-radius:14px;background:var(--k);color:#fff;font-weight:700}
 .toast.r{background:var(--r)}
 .code{font:900 22px/30px ui-monospace,monospace;letter-spacing:.12em}
+.pic{display:flex;flex-direction:column;gap:8px;min-width:0}
+.pic-b{position:relative;width:100%;aspect-ratio:1200/820;border:2px dashed #A1A1AA;border-radius:14px;background:#FAFAFA;overflow:hidden}
+.pic-b img,.pic-b canvas{display:block;width:100%;height:100%;object-fit:cover}
+.pic-b canvas{cursor:grab;touch-action:none}.pic-b canvas:active{cursor:grabbing}
+.pic.has .pic-b,.pic.new .pic-b{border-style:solid;border-color:var(--line)}
+.pic-f{display:flex;flex-direction:column;gap:6px}
+.pic-0{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;padding:12px;border:0;background:transparent;font-weight:800;text-align:center;cursor:pointer}
+.pic-0:hover,.pic.drop .pic-b{background:#FFF7C2}
+.pic.has .pic-0,.pic.new .pic-0{display:none}
+.pic-z{display:none;align-items:center;gap:10px;font-size:14px;font-weight:700;white-space:nowrap}.pic-z input{flex:1;min-width:0;min-height:32px;accent-color:#101114}
+.pic.new .pic-z{display:flex}
+.pic .on-has,.pic .on-new{display:none}.pic.has .on-has,.pic.new .on-has{display:inline-flex}.pic.new .on-new{display:block}.pic.has .on-0,.pic.new .on-0{display:none}
+.evr{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}.evr > .list{gap:12px}
+.th{display:flex;align-items:center;gap:12px}.th img{flex:none;width:76px;aspect-ratio:1200/820;border-radius:8px;object-fit:cover}
 @media (max-width:900px){
+.evr{grid-template-columns:minmax(0,1fr)}
 .app{grid-template-columns:minmax(0,1fr)}
 .side{position:sticky;z-index:20;height:auto;flex-direction:row;padding:8px;overflow-x:auto}
 .brand,.side .sp{display:none}.side button,.side a{width:auto;min-height:42px}
@@ -104,7 +119,7 @@ var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = funct
 var e = function (v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
 var tm = function (d) { if (!d) return ''; var t = new Date(new Date(d).getTime() + 288e5), p = function (n) { return String(n).padStart(2, '0'); }; return (t.getUTCMonth() + 1) + '月' + t.getUTCDate() + '日 ' + p(t.getUTCHours()) + ':' + p(t.getUTCMinutes()); };
 var logo = function (c) { return '<img src="assets/logos/' + e(c) + '.webp" alt="">'; };
-var TABS = [['home', '总览'], ['round', '每周功课'], ['hits', '8 连胜名单'], ['users', '用户'], ['topics', '话题和留言'], ['front', '首页和活动'], ['notice', '公告'], ['site', '设置'], ['log', '操作记录']];
+var TABS = [['home', '总览'], ['round', '每周功课'], ['hits', '8 连胜名单'], ['users', '用户'], ['topics', '话题和留言'], ['events', '活动'], ['front', '首页对白'], ['notice', '公告'], ['site', '设置'], ['log', '操作记录']];
 var ST = { pending: ['待领奖', 'y'], ok: ['已核实', 'g'], paid: ['已发奖', 'k'], skip: ['放弃', 'r'], reserve: ['候补', ''] };
 
 function api(m, p, b) {
@@ -120,7 +135,11 @@ function post(p, b, ok) { return api('POST', p, b).then(function (r) { toast(ok 
 function ask(title, html, okText, danger, fn) {
   shut();
   var m = document.createElement('div'); m.className = 'modal'; m.innerHTML = '<div role="dialog" aria-modal="true"><h2>' + e(title) + '</h2>' + html + '<div class="row" style="justify-content:flex-end"><button class="btn" data-a="shut">取消</button><button class="btn ' + (danger ? 'd' : 'p') + '" data-a="modal-ok">' + e(okText) + '</button></div></div>';
-  document.body.appendChild(m); modalOk = fn; var f = $('input,textarea,button', m); if (f) f.focus();
+  document.body.appendChild(m); modalOk = fn; var f = $('input[type=text],textarea,button', m); if (f) f.focus();
+}
+function modalGo() {
+  var b = $('.modal [data-a=modal-ok]'); if (!modalOk || !b || b.disabled) return;
+  var r = modalOk(); if (r && r.then) { b.disabled = true; var on = function () { b.disabled = false; }; r.then(on, on); }
 }
 function shut() { var m = $('.modal'); if (m) m.remove(); modalOk = null; }
 
@@ -200,14 +219,17 @@ var V = {
     if (!C.d) { C.d = { load: 1 }; fetchComments(); }
     var on = S.topics.filter(function (t) { return t.live; }), d = C.d;
     return head('话题和留言', btn('topic', '开新话题', 'p')) +
-      '<section class="card"><h2>话题</h2><p class="mut">网站会显示公开中的话题，建议 2 到 3 个。首页只显示前 3 个。</p><div class="tw"><table><tr><th>标题</th><th>留言</th><th>状态</th><th></th></tr>' + S.topics.map(function (t, i) { return '<tr><td><b>' + e(t.title) + '</b><br><small>' + e(t.date) + '</small></td><td>' + t.n + '</td><td>' + (t.live ? '<span class="tag g">公开中</span>' : '<span class="tag">已收起</span>') + '</td><td><div class="row">' + (t.live && i > 0 ? btn('topic-up', '往上移', 's', { id: t.id }) : '') + btn('topic', '编辑', 's', { id: t.id }) + btn('topic-live', t.live ? '收起' : '公开', 's', { id: t.id }) + btn('topic-del', '删除', 's d', { id: t.id }) + '</div></td></tr>'; }).join('') + '</table></div></section>' +
+      '<section class="card"><h2>话题</h2><p class="mut">网站会显示公开中的话题，建议 2 到 3 个。首页只显示前 3 个。</p><div class="tw"><table><tr><th>标题</th><th>留言</th><th>状态</th><th></th></tr>' + S.topics.map(function (t, i) { return '<tr><td><div class="th">' + (t.img ? '<img src="' + picUrl(t.img, 1) + '" alt="">' : '') + '<div><b>' + e(t.title) + '</b><br><small>' + e(t.date) + '</small></div></div></td><td>' + t.n + '</td><td>' + (t.live ? '<span class="tag g">公开中</span>' : '<span class="tag">已收起</span>') + '</td><td><div class="row">' + (t.live && i > 0 ? btn('topic-up', '往上移', 's', { id: t.id }) : '') + btn('topic', '编辑', 's', { id: t.id }) + btn('topic-live', t.live ? '收起' : '公开', 's', { id: t.id }) + btn('topic-del', '删除', 's d', { id: t.id }) + '</div></td></tr>'; }).join('') + '</table></div></section>' +
       '<section class="card"><h2>留言</h2><form class="row" data-f="cm-search"><select name="t" aria-label="话题" style="width:auto;max-width:260px"><option value="">全部话题</option>' + S.topics.map(function (t) { return '<option value="' + e(t.id) + '"' + (C.t === t.id ? ' selected' : '') + '>' + e(t.title.slice(0, 18)) + '</option>'; }).join('') + '</select><input type="search" name="q" value="' + e(C.q) + '" placeholder="搜内容或昵称" aria-label="搜内容或昵称" style="flex:1;min-width:160px"><button class="btn p">搜索</button></form>' +
       (d.load ? '<p class="mut">读取中…</p>' : (d.rows.length ? '<div class="tw"><table><tr><th>内容</th><th>昵称</th><th>时间</th><th></th></tr>' + d.rows.map(function (c) { return '<tr' + (c.hidden ? ' style="opacity:.55"' : '') + '><td style="min-width:240px;white-space:pre-wrap;overflow-wrap:anywhere">' + e(c.body) + (c.hidden ? ' <span class="tag r">已隐藏</span>' : '') + '</td><td>' + e(c.name) + '</td><td style="white-space:nowrap">' + tm(c.at) + '</td><td><div class="row">' + btn('cm', c.hidden ? '恢复' : '隐藏', 's', { id: c.id, v: c.hidden ? 'show' : 'hide' }) + btn('cm', '删除', 's d', { id: c.id, v: 'delete' }) + (c.banned ? '' : btn('ban-from', '停用账号', 's d', { id: c.uid, n: c.name })) + '</div></td></tr>'; }).join('') + '</table></div>' : '<p class="mut">没有留言。</p>') + '<div class="row">' + btn('cm-page', '上一页', 's', { v: -1 }, C.p < 1) + '<small>第 ' + (C.p + 1) + ' 页</small>' + btn('cm-page', '下一页', 's', { v: 1 }, !d.more) + '</div>') + '</section>';
   },
 
   front: function () {
-    return head('首页和活动', '') + '<form class="card" data-f="talk"><div class="row btw"><h2>首页学长对白</h2>' + btn('talk-add', '加一句', 's', { }) + '</div><p class="mut">按顺序轮流播。每句最多两行，每行 14 个字以内最好看。想换行就按 Enter。</p><div class="list" id="talks">' + S.talk.map(talkRow).join('') + '</div><div><button class="btn p">保存对白</button></div></form>' +
-      '<form class="card" data-f="events"><div class="row btw"><h2>活动页</h2>' + btn('ev-add', '加一个活动', 's', {}) + '</div><p class="mut">链接留空，按钮会显示成还没开放。全部删掉，页面只显示「敬请期待」。</p><div class="list" id="evs">' + S.events.map(evRow).join('') + '</div><div><button class="btn p">保存活动</button></div></form>';
+    return head('首页对白', '') + '<form class="card" data-f="talk"><div class="row btw"><h2>首页学长对白</h2>' + btn('talk-add', '加一句', 's', { }) + '</div><p class="mut">按顺序轮流播。每句最多两行，每行 14 个字以内最好看。想换行就按 Enter。</p><div class="list" id="talks">' + S.talk.map(talkRow).join('') + '</div><div><button class="btn p">保存对白</button></div></form>';
+  },
+
+  events: function () {
+    return head('活动', '<a class="btn" href="events.html" target="_blank" rel="noopener">看活动页</a>') + '<form class="card" data-f="events"><div class="row btw"><h2>活动卡</h2>' + btn('ev-add', '加一个活动', 's', {}) + '</div><p class="mut">链接留空，按钮会显示成还没开放。全部删掉，页面只显示「敬请期待」。改好后要按最下面的「保存活动」。</p><div class="list" id="evs">' + S.events.map(evRow).join('') + '</div><div><button class="btn p">保存活动</button></div></form>';
   },
 
   notice: function () {
@@ -268,12 +290,60 @@ function editor() {
     '<label class="f" style="max-width:360px">本轮奖品<input type="text" name="prize" maxlength="40" value="' + e(r.prize || 'RM50 TNG Credit') + '"></label><div class="row"><button class="btn p">' + (r.published ? '保存修改' : '保存草稿') + '</button>' + (r.published ? '' : '<button class="btn y" name="go" value="1">保存并公布</button>') + btn('ed-cancel', '取消', '') + '</div></form>';
 }
 function talkRow(t) { return '<div class="row" data-row><select aria-label="谁说" style="width:auto"><option value="l"' + (t[0] === 'l' ? ' selected' : '') + '>阿碌</option><option value="r"' + (t[0] === 'r' ? ' selected' : '') + '>阿柒</option></select><textarea aria-label="对白" maxlength="60" rows="2" style="flex:1;min-width:180px;min-height:64px">' + e(t[1]) + '</textarea>' + btn('row-up', '上移', 's') + btn('row-del', '删除', 's d') + '</div>'; }
-function evRow(x) { return '<div class="q" data-row><div class="c3"><label class="f">配图<select data-k="type"><option value="ig"' + (x.type === 'ig' ? ' selected' : '') + '>留言活动</option><option value="game"' + (x.type === 'game' ? ' selected' : '') + '>小游戏</option></select></label><label class="f">小标签<input type="text" data-k="tag" maxlength="12" value="' + e(x.tag) + '"></label><label class="f">标题<input type="text" data-k="title" maxlength="24" value="' + e(x.title) + '"></label></div><label class="f">一句说明<input type="text" data-k="desc" maxlength="60" value="' + e(x.desc) + '"></label><div class="c2"><label class="f">按钮文字<input type="text" data-k="btn" maxlength="12" value="' + e(x.btn) + '"></label><label class="f">链接<input type="url" data-k="link" value="' + e(x.link) + '" placeholder="https://"></label></div><div>' + btn('row-del', '删除这个活动', 's d') + '</div></div>'; }
+function evRow(x) { return '<div class="q" data-row><div class="evr">' + pic(x.img) + '<div class="list"><div class="c2"><label class="f">小标签<input type="text" data-k="tag" maxlength="12" value="' + e(x.tag) + '"></label><label class="f">标题<input type="text" data-k="title" maxlength="24" value="' + e(x.title) + '"></label></div><label class="f">一句说明<input type="text" data-k="desc" maxlength="60" value="' + e(x.desc) + '"></label><div class="c2"><label class="f">按钮文字<input type="text" data-k="btn" maxlength="12" value="' + e(x.btn) + '"></label><label class="f">链接<input type="url" data-k="link" value="' + e(x.link) + '" placeholder="https://"></label></div><label class="f">没有上传图片时，用哪张插画<select data-k="type"><option value="ig"' + (x.type === 'ig' ? ' selected' : '') + '>阿柒拿手机（留言活动）</option><option value="game"' + (x.type === 'game' ? ' selected' : '') + '>射门（小游戏）</option></select></label><div>' + btn('row-del', '删除这个活动', 's d') + '</div></div></div></div>'; }
+
+/* ---------- 配图：上传、拖动、缩放 ---------- */
+var PW = 1200, PH = 820;
+function picUrl(id, small) { return '/api/img?k=pic&id=' + encodeURIComponent(id) + (small ? '&s=1' : ''); }
+function pic(id) {
+  return '<div class="pic' + (id ? ' has' : '') + '" data-pic data-id="' + e(id) + '"><div class="pic-b">' + (id ? '<img src="' + picUrl(id) + '" alt="目前的图片">' : '') + '<button type="button" class="pic-0" data-a="pic-pick">上传图片<small>按这里选图，或把图片拖进来</small></button></div>' +
+    '<label class="pic-z">大小<input type="range" min="1" max="3" step="0.01" value="1" data-c="pic-z"></label>' +
+    '<small class="on-new"><b>还没保存。</b>拖动图片可以调整位置。</small>' +
+    '<div class="row on-has">' + btn('pic-pick', '换一张', 's') + btn('pic-del', '移除图片', 's d') + '</div>' +
+    '<small class="on-0">最佳尺寸 ' + PW + ' × ' + PH + ' 像素，JPG 或 PNG。其他比例也可以，上传后能调整。</small><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-c="pic" aria-label="选图片" hidden></div>';
+}
+function picPaint(c, p, w, h) {
+  var g = c.getContext('2d'), k = w / PW, iw = p.im.naturalWidth, ih = p.im.naturalHeight, dw = iw * p.cover * p.z, dh = ih * p.cover * p.z;
+  var mx = Math.abs(dw - PW) / 2, my = Math.abs(dh - PH) / 2; p.x = Math.max(-mx, Math.min(mx, p.x)); p.y = Math.max(-my, Math.min(my, p.y));
+  g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+  if (dw < PW - 1 || dh < PH - 1) {   // 图比框小：用同一张图的模糊版垫底
+    if (!p.bg) { p.bg = document.createElement('canvas'); p.bg.width = 24; p.bg.height = 16; var b = p.bg.getContext('2d'), s = Math.max(24 / iw, 16 / ih); b.fillStyle = '#fff'; b.fillRect(0, 0, 24, 16); b.drawImage(p.im, (24 - iw * s) / 2, (16 - ih * s) / 2, iw * s, ih * s); }
+    g.drawImage(p.bg, 1, 1, 22, 14, 0, 0, w, h); g.fillStyle = 'rgba(16,17,20,.25)'; g.fillRect(0, 0, w, h);
+  } else { g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); }
+  g.drawImage(p.im, ((PW - dw) / 2 + p.x) * k, ((PH - dh) / 2 + p.y) * k, dw * k, dh * k);
+}
+function picDraw(el) { picPaint($('canvas', el), el._p, PW, PH); }
+function picLoad(el, file) {
+  if (!file) return;
+  if (!/^image\//.test(file.type) || file.size > 40e6) { toast(file.size > 40e6 ? '图片太大，请用 40MB 以下的图' : '请选图片文件（JPG 或 PNG）', 1); return; }
+  var u = URL.createObjectURL(file), im = new Image();
+  im.onerror = function () { URL.revokeObjectURL(u); toast('这张图读不到。iPhone 的 HEIC 照片请先转成 JPG', 1); };
+  im.onload = function () {
+    if (!im.naturalWidth || !im.naturalHeight) { im.onerror(); return; }
+    var a = PW / im.naturalWidth, b = PH / im.naturalHeight, z = $('[data-c=pic-z]', el), o = $('.pic-b img', el); if (o) o.remove();
+    el._p = { im: im, u: u, cover: Math.max(a, b), z: 1, x: 0, y: 0 };
+    z.min = Math.min(1, Math.min(a, b) / Math.max(a, b)).toFixed(3); z.value = 1;
+    if (!$('canvas', el)) { var c = document.createElement('canvas'); c.width = PW; c.height = PH; c.tabIndex = 0; c.setAttribute('role', 'img'); c.setAttribute('aria-label', '图片预览，可以拖动，或用方向键移动'); $('.pic-b', el).prepend(c); }
+    el.classList.remove('has'); el.classList.add('new'); picDraw(el);
+    if (im.naturalWidth < 700) toast('这张图比较小，放上网站可能会有点模糊');
+  };
+  im.src = u;
+}
+function picJpeg(p, w, h, max) {
+  var c = document.createElement('canvas'), q = 0.9, s; c.width = w; c.height = h; picPaint(c, p, w, h);
+  do { s = c.toDataURL('image/jpeg', q); q -= 0.08; } while (s.length * 0.75 > max && q > 0.3);
+  return s;
+}
+// 有新图就先上传，回传图片编号
+function picSave(el) {
+  if (!el._p) return Promise.resolve(el.dataset.id || '');
+  return api('POST', 'pic', { src: picJpeg(el._p, PW, PH, 480e3), small: picJpeg(el._p, 480, 328, 60e3) }).then(function (r) { el.dataset.id = r.id; URL.revokeObjectURL(el._p.u); el._p = null; return r.id; });
+}
 function topicForm(t) {
   t = t || { logos: [], pin_by: 'l', live: true };
-  ask(t.id ? '编辑话题' : '开新话题', '<form data-f="topic" data-id="' + e(t.id) + '" class="list"><label class="f">标题<input type="text" name="title" maxlength="60" required value="' + e(t.title) + '"></label><label class="f">说明<textarea name="desc" maxlength="160">' + e(t.desc) + '</textarea></label><div class="c2"><label class="f">队徽 1' + club('l1', t.logos[0]).replace(' required', '') + '</label><label class="f">队徽 2' + club('l2', t.logos[1]).replace(' required', '') + '</label></div><div class="c2"><label class="f">置顶留言由谁说<select name="pin_by"><option value="l">阿碌学长</option><option value="r"' + (t.pin_by === 'r' ? ' selected' : '') + '>阿柒学长</option></select></label><label class="f">日期<input type="text" name="date" maxlength="20" value="' + e(t.date) + '" placeholder="留空 = 今天"></label></div><label class="f">置顶留言<textarea name="pin" maxlength="120">' + e(t.pin) + '</textarea></label><label class="sw"><input type="checkbox" name="live"' + (t.live ? ' checked' : '') + '>在网站公开</label></form>', '保存', false, function () {
+  ask(t.id ? '编辑话题' : '开新话题', '<form data-f="topic" data-id="' + e(t.id) + '" class="list"><label class="f">标题<input type="text" name="title" maxlength="60" required value="' + e(t.title) + '"></label><label class="f">说明<textarea name="desc" maxlength="160">' + e(t.desc) + '</textarea></label><div class="pic-f"><b>话题图（可以不放）</b>' + pic(t.img) + '</div><div class="c2"><label class="f">队徽 1' + club('l1', t.logos[0]).replace(' required', '') + '</label><label class="f">队徽 2' + club('l2', t.logos[1]).replace(' required', '') + '</label></div><div class="c2"><label class="f">置顶留言由谁说<select name="pin_by"><option value="l">阿碌学长</option><option value="r"' + (t.pin_by === 'r' ? ' selected' : '') + '>阿柒学长</option></select></label><label class="f">日期<input type="text" name="date" maxlength="20" value="' + e(t.date) + '" placeholder="留空 = 今天"></label></div><label class="f">置顶留言<textarea name="pin" maxlength="120">' + e(t.pin) + '</textarea></label><label class="sw"><input type="checkbox" name="live"' + (t.live ? ' checked' : '') + '>在网站公开</label></form>', '保存', false, function () {
     var f = $('.modal form'); if (!f.reportValidity()) return; var v = f.elements;
-    api('POST', 'topic', { id: t.id || '', title: v.title.value, desc: v.desc.value, logos: [v.l1.value, v.l2.value].filter(Boolean), pin_by: v.pin_by.value, pin: v.pin.value, date: v.date.value, live: v.live.checked }).then(function () { shut(); toast('话题已保存'); return load(); }).catch(fail);
+    return picSave($('[data-pic]', f)).then(function (img) { return api('POST', 'topic', { img: img, id: t.id || '', title: v.title.value, desc: v.desc.value, logos: [v.l1.value, v.l2.value].filter(Boolean), pin_by: v.pin_by.value, pin: v.pin.value, date: v.date.value, live: v.live.checked }); }).then(function () { shut(); toast('话题已保存'); return load(); }).catch(fail);
   });
 }
 function saveRound(f, reset) {
@@ -292,7 +362,9 @@ var A = {
   tab: function (d) { tab = d.v; ed = null; U.d = null; C.d = null; det = null; try { history.replaceState(null, '', '#' + tab); } catch (x) {} window.scrollTo(0, 0); draw(); load().catch(fail); },
   reload: function () { load().then(function () { toast('已刷新'); }).catch(fail); },
   logout: function () { api('POST', 'logout', {}).then(function () { S = null; login(); }).catch(fail); },
-  shut: shut, 'modal-ok': function () { if (modalOk) modalOk(); },
+  shut: shut, 'modal-ok': modalGo,
+  'pic-pick': function (d, el) { $('[data-c=pic]', el.closest('[data-pic]')).click(); },
+  'pic-del': function (d, el) { var p = el.closest('[data-pic]'); if (p._p) URL.revokeObjectURL(p._p.u); p.outerHTML = pic(''); },
   'sms-clear': function () { post('sms/clear', {}, '好的').catch(fail); },
   'open-round': function (d) { tab = 'round'; cur = +d.no; det = null; ed = null; draw(); window.scrollTo(0, 0); }, 'pick-round': function (d) { cur = +d.no; det = null; draw(); },
   'new-round': function () { var m = S.rounds.reduce(function (a, r) { return Math.max(a, r.no); }, 0); ed = { isNew: true, no: m + 1, deadline: '', dates: '', qs: [{ type: 'wdl' }, { type: 'score' }], prize: 'RM50 TNG Credit' }; draw(); window.scrollTo(0, 0); },
@@ -334,12 +406,30 @@ var F = {
   score: function (f) { det = null; return post('round/result', { no: +f.dataset.no, q: +f.dataset.q, v: { h: +f.elements.h.value, a: +f.elements.a.value } }, '赛果已保存，连胜已更新').catch(fail); },
   'user-search': function (f) { U.q = f.elements.q.value; U.s = f.elements.s.value; U.p = 0; U.d = null; draw(); }, 'cm-search': function (f) { C.q = f.elements.q.value; C.t = f.elements.t.value; C.p = 0; C.d = null; draw(); },
   talk: function (f) { return post('talk', { talk: $$('[data-row]', f).map(function (r) { return [$('select', r).value, $('textarea', r).value]; }) }).catch(fail); },
-  events: function (f) { return post('events', { events: $$('[data-row]', f).map(function (r) { var o = {}; $$('[data-k]', r).forEach(function (x) { o[x.dataset.k] = x.value; }); return o; }) }).catch(fail); },
+  events: function (f) {
+    var rows = $$('[data-row]', f);
+    return Promise.all(rows.map(function (r) { return picSave($('[data-pic]', r)); })).then(function (ids) {
+      return post('events', { events: rows.map(function (r, i) { var o = { img: ids[i] }; $$('[data-k]', r).forEach(function (x) { o[x.dataset.k] = x.value; }); return o; }) }, '活动已保存');
+    }).catch(fail);
+  },
   notice: function (f) { return post('notice', { title: f.elements.title.value, body: f.elements.body.value, link: f.elements.link.value }, '公告已发出').catch(fail); },
   site: function (f) { var v = f.elements; return post('site', { org: v.org.value, email: v.email.value, telegram: v.telegram.value, winners: +v.winners.value, reserves: +v.reserves.value, signup: v.signup.checked, comments: v.comments.checked, sms_day: +v.sms_day.value, sms_cc: $$('[name=cc]:checked', f).map(function (x) { return x.value; }), badwords: v.badwords.value }).catch(fail); },
-  topic: function () { if (modalOk) modalOk(); }
+  topic: modalGo
 };
-document.addEventListener('click', function (ev) { var el = ev.target.closest('[data-a]'); if (!el || el.disabled) { if (ev.target.classList.contains('modal')) shut(); return; } ev.preventDefault(); A[el.dataset.a](el.dataset, el); });
+var downAt = null, drag = null;
+document.addEventListener('pointerdown', function (ev) {
+  downAt = ev.target; var c = ev.target, el = c.tagName === 'CANVAS' && c.closest('[data-pic]'); if (!el || !el._p) return;
+  drag = { el: el, x: ev.clientX, y: ev.clientY, k: PW / c.getBoundingClientRect().width }; try { c.setPointerCapture(ev.pointerId); } catch (x) { /* 不支持就算了 */ }
+});
+document.addEventListener('pointermove', function (ev) { if (!drag || !drag.el._p) return; drag.el._p.x += (ev.clientX - drag.x) * drag.k; drag.el._p.y += (ev.clientY - drag.y) * drag.k; drag.x = ev.clientX; drag.y = ev.clientY; picDraw(drag.el); });
+['pointerup', 'pointercancel'].forEach(function (n) { document.addEventListener(n, function () { drag = null; }); });
+document.addEventListener('input', function (ev) { if (ev.target.dataset.c !== 'pic-z') return; var el = ev.target.closest('[data-pic]'), p = el._p; if (!p) return; var z = +ev.target.value; p.x *= z / p.z; p.y *= z / p.z; p.z = z; picDraw(el); });
+['dragover', 'dragleave', 'drop'].forEach(function (n) { document.addEventListener(n, function (ev) {
+  var el = ev.target.closest && ev.target.closest('[data-pic]'); if (n !== 'dragleave') ev.preventDefault();
+  $$('.pic.drop').forEach(function (x) { x.classList.remove('drop'); }); if (!el) return;
+  if (n === 'dragover') el.classList.add('drop'); if (n === 'drop') picLoad(el, ev.dataTransfer.files[0]);
+}); });
+document.addEventListener('click', function (ev) { var el = ev.target.closest('[data-a]'); if (!el || el.disabled) { if (ev.target.classList.contains('modal') && downAt === ev.target) shut(); return; } ev.preventDefault(); A[el.dataset.a](el.dataset, el); });
 document.addEventListener('submit', function (ev) {
   var f = ev.target; ev.preventDefault();
   if (f.id === 'lf') { var b = $('button', f); b.disabled = true; api('POST', 'login', { password: $('#pw').value }).then(load).catch(function (x) { login(x.message); }); return; }
@@ -347,8 +437,12 @@ document.addEventListener('submit', function (ev) {
   var bs = $$('button', f); bs.forEach(function (x) { x.disabled = true; });
   Promise.resolve(F[f.dataset.f](f)).then(function () { bs.forEach(function (x) { x.disabled = false; }); });
 });
-document.addEventListener('change', function (ev) { var t = ev.target; if (t.dataset.c === 'qtype') $('[data-o="' + t.dataset.i + '"]').hidden = t.value !== 'custom'; });
-document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') shut(); });
+document.addEventListener('change', function (ev) { var t = ev.target; if (t.dataset.c === 'pic') { picLoad(t.closest('[data-pic]'), t.files[0]); t.value = ''; return; } if (t.dataset.c === 'qtype') $('[data-o="' + t.dataset.i + '"]').hidden = t.value !== 'custom'; });
+document.addEventListener('keydown', function (ev) {
+  if (ev.key === 'Escape') shut();
+  var m = { ArrowLeft: [-20, 0], ArrowRight: [20, 0], ArrowUp: [0, -20], ArrowDown: [0, 20] }[ev.key], el = m && ev.target.tagName === 'CANVAS' && ev.target.closest('[data-pic]');
+  if (el && el._p) { ev.preventDefault(); el._p.x += m[0]; el._p.y += m[1]; picDraw(el); }
+});
 var h = location.hash.slice(1); if (TABS.some(function (t) { return t[0] === h; })) tab = h;
 load().catch(function (x) { if (!(x.d && x.d.login)) login(x.message); });
 })();

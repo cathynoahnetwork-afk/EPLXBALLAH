@@ -1116,6 +1116,39 @@ html.lv-nohw :is(.hq-track,.pk-track,.hq-qc-nav,.pk-qc-nav,.pk-qc-hint,.hq-qc-hi
 .lv-empty{cursor:default !important}.lv-empty .lb-club,.lv-empty .lb-pod-score small{display:none}.lv-empty .bl-av{opacity:.55}
 .lv-legal{display:flex;gap:24px;margin:0}.y-foot-row{flex-wrap:wrap}@media (max-width:767px){.lv-legal{justify-content:center;width:100%}}
 .lb-arena .lv-p{order:50}
+.evp-p.up{height:auto;aspect-ratio:1200/820;background:#101114}
+.bl-app .evp-p.up > img{position:static;display:block;width:100%;height:100%;object-fit:cover}
+@media (min-width:768px) and (max-width:1263px){.evp-g:has(.evp-p.up) .evp-p{height:auto;aspect-ratio:1200/820}}
+.bl-app :is(.tp-card.has-im,.tp-card.no-im){overflow:hidden}
+.hm-tp-f:not(:has(img)){display:none}
+.tp-card-im{display:block;margin:-26px -24px 4px;aspect-ratio:1200/820;background:#26272C}
+.bl-app .tp-card-im img,.bl-app .tp-hero-im img,.bl-app .hm-tp-im img{display:block;width:100%;height:100%;max-width:none;object-fit:cover}
+.tp-card:not(:has(.tp-card-q)) .tp-card-go{margin-top:auto}
+@media (min-width:600px) and (max-width:1000px){
+.bl-app .tp-card.has-im{position:relative;min-height:244px;padding-left:336px}
+.tp-card.has-im .tp-card-im{position:absolute;left:24px;top:24px;width:288px;margin:0;border-radius:18px;overflow:hidden}
+}
+/* 同一排有的话题有图、有的没有：没有的用大队徽补上，三张卡才会对齐 */
+.tp-card-im.ph{display:none}
+@media (min-width:1001px){
+.tp-card-im.ph{display:flex;align-items:center;justify-content:center}
+.tp-card-im.ph .lg,.tp-card-im.ph .ch{display:grid;place-items:center;width:112px;height:112px;border-radius:999px;background:#FFFFFF}
+.tp-card-im.ph .lg:not(:first-child),.tp-card-im.ph .lg ~ .lg{margin-left:-20px;box-shadow:0 0 0 6px #26272C}
+.bl-app .tp-card-im.ph .lg img{width:78px;height:78px;object-fit:contain}
+.tp-card-im.ph .ch{background:#FFE000;color:#101114}.tp-card-im.ph .ch svg{width:52px;height:52px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tp-card.no-im .tp-card-k .lg,.tp-card.no-im .tp-card-k .ch{display:none}
+}
+@media (max-width:599px){.tp-card-im{margin:-18px -18px 4px}}
+.tp-hero-im{display:block;aspect-ratio:1200/820;border-radius:20px;overflow:hidden;background:#26272C}
+@media (min-width:768px){
+.tp-hero.has-im{min-height:304px;padding-right:408px}
+.tp-hero.has-im .tp-hero-im{position:absolute;right:36px;top:50%;width:340px;transform:translateY(-50%)}
+.tp-hero.has-im .tp-meta{margin-top:auto}
+.bl-app .tp-hero.has-im .tp-h1{font-size:34px;line-height:46px}
+}
+@media (max-width:767px){.tp-hero-im{margin:-24px -18px 4px;border-radius:20px 20px 0 0}}
+.hm-tp-im{flex:none;display:block;width:112px;aspect-ratio:1200/820;border-radius:14px;overflow:hidden;background:#101114}
+@media (max-width:767px){.hm-tp-im{width:92px;border-radius:12px}}
 .bl-app .lv-legal a{display:inline-flex;align-items:center;min-height:40px;font-family:"Noto Sans SC",sans-serif;font-size:14px;color:#A1A1AA;text-decoration:underline;text-underline-offset:4px}
 </style>
 </head>

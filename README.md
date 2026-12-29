@@ -40,7 +40,7 @@
 
 | 服务商 | 要填的 Environment Variables |
 |---|---|
-| Message Central（建议） | `MC_CUSTOMER_ID`、`MC_KEY` |
+| Message Central（建议） | `MC_CUSTOMER_ID`、`MC_KEY`（或 `MC_TOKEN`） |
 | MoceanAPI（马来西亚公司） | `MOCEAN_TOKEN`、`MOCEAN_BRAND` |
 | Twilio Verify | `TWILIO_ACCOUNT_SID`、`TWILIO_AUTH_TOKEN`、`TWILIO_VERIFY_SID` |
 
@@ -49,7 +49,7 @@ Message Central 的做法：
 1. 到 https://console.messagecentral.com/onboarding/signup 注册。
 2. 登录后，打开 **Developer Guide → API Credentials**，复制 **Customer ID** 和 **key**。
 3. 回 Vercel 的 Environment Variables 加两条：`MC_CUSTOMER_ID`、`MC_KEY`，再 Redeploy。
-   （找不到 key 的话，改加 `MC_PASSWORD`，填 Message Central 的登录密码。）
+   （那一页没有 key 的话，改加 `MC_TOKEN`，填 `eyJ` 开头的 authToken。后台「设置」会显示它有效到哪一天，到期前要换新的。）
 4. 用自己的手机登录一次，确认收到短信。
 5. 第一次充值之后，在它的后台把 brand name 改成 `EPL Classmate`。
 
@@ -63,7 +63,7 @@ Message Central 的做法：
 
 - 后台「设置」：填公司名称和注册号、联络邮箱。
 - 后台「每周功课」：改好题目和截止时间，按「公布给球迷」。
-- 后台「话题和留言」「首页和活动」：换成当周内容。
+- 后台「话题和留言」「活动」「首页对白」：换成当周内容。话题图和活动图最佳尺寸是 1200 × 820 像素。
 - 后台「总览」的检查清单全部打勾。
 
 ## 每周要做的事（都在后台「每周功课」）
@@ -79,6 +79,6 @@ Message Central 的做法：
 
 ## 常见问题
 
-- **收不到短信**：看后台「总览」有没有红色的短信出错提示，通常是余额不足或 key 填错。
+- **收不到短信**：看后台「总览」有没有红色的短信出错提示，通常是余额不足或 key 填错，提示会写出你填的是哪一种东西。
 - **忘记后台密码**：在 Vercel 改 `ADMIN_PASSWORD`，再 Redeploy。
 - **之后更新网站**：把新 zip 解压，全部拖进同一个 GitHub repository 覆盖，Vercel 会自动更新。用户资料在资料库里，不会不见。

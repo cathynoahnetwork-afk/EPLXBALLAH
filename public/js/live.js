@@ -286,6 +286,7 @@
         else c.setState({ avErr: e.message });
       });
     },
+    pic: function (id, small) { return id ? '/api/img?k=pic&id=' + id + (small ? '&s=1' : '') : ''; },
     avLast: function () { return avUrl(B.last || (me() || {}).av || 'p1'); },
     get tg() { return (D && D.site.telegram) || 'https://t.me/eplclassmate88'; },
     org: function () { var o = (D && D.site.org) || ''; return o || '英超同学会 × 开波啦（Ball-lah）'; },

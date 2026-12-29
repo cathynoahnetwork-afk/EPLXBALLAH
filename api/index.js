@@ -4,7 +4,7 @@ const db = require('../lib/db');
 const otp = require('../lib/otp');
 const game = require('../lib/game');
 const admin = require('../lib/admin');
-const { CLUBS, PRESETS, Oops, sha, token, cookies, setCookie, ip, body, json, clean, line, deadlineText, isoMY, phoneText } = require('../lib/util');
+const { CLUBS, PRESETS, Oops, sha, token, cookies, setCookie, ip, body, json, clean, line, deadlineText, isoMY, phoneText, jpeg } = require('../lib/util');
 
 const DAY = 86400;
 const LOGIN_DAYS = 180;
@@ -46,12 +46,13 @@ function nickname(v) {
   return n;
 }
 const nameKey = (n) => n.toLowerCase().replace(/\s+/g, '');
-function jpeg(src, max, what) {
-  const m = /^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/.exec(String(src || ''));
-  const buf = m ? Buffer.from(m[1], 'base64') : null;
-  if (!buf || buf.length < 100 || buf[0] !== 0xff || buf[1] !== 0xd8) throw new Oops(what + '读不到，换一张试试', 400, { field: 'av' });
-  if (buf.length > max) throw new Oops(what + '太大，换一张小一点的试试', 413, { field: 'av' });
-  return buf;
+function sendJpeg(res, data, cache) {
+  res.statusCode = 200;
+  res.setHeader('Content-Type', 'image/jpeg');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Content-Security-Policy', "default-src 'none'");
+  res.setHeader('Cache-Control', cache);
+  res.end(data);
 }
 async function saveImg(h, uid, kind, buf) {
   const ver = Date.now();
@@ -101,7 +102,7 @@ async function boot(req, page) {
     db.setting('site', {}), db.setting('talk', []), db.setting('events', []),
     db.one('select * from rounds where published order by deadline desc, no desc limit 1'),
     db.q('select id,name,club,av,streak,ok from users where streak>0 and not banned order by streak desc, ok desc, best desc, id limit 20'),
-    db.q('select id,logos,date,title,descr,pin_by,pin from topics where live order by ord, created desc limit 6'),
+    db.q('select id,logos,date,title,descr,pin_by,pin,img from topics where live order by ord, created desc limit 6'),
     db.one('select no,announced_at,prize from rounds where announced_at is not null order by announced_at desc limit 1'),
     db.q("select distinct on (h.user_id) h.user_id, h.round, h.at, u.id, u.name, u.club, u.av, u.streak, u.ok from hits h join users u on u.id=h.user_id where h.st='ok' and not u.banned order by h.user_id, h.id desc limit 60"),
     db.q('select id,title,body,link,at from notices order by id desc limit 10')
@@ -123,7 +124,7 @@ async function boot(req, page) {
     week: {
       round: cur ? '第 ' + cur.no + ' 轮' : '', talk,
       events, homework: cur ? game.forSite(cur, deadlineText, isoMY) : null,
-      topics: topics.map((t) => ({ id: t.id, logos: t.logos, date: t.date, title: t.title, desc: t.descr, pin: [t.pin_by, t.pin], n: cm[t.id].n, list: cm[t.id].list }))
+      topics: topics.map((t) => ({ id: t.id, logos: t.logos, date: t.date, title: t.title, desc: t.descr, img: t.img, pin: [t.pin_by, t.pin], n: cm[t.id].n, list: cm[t.id].list }))
     },
     cur: cur ? { no: cur.no, at: cur.published_at, res: cur.res.map((r, i) => (r ? { t: r.x ? '作废' : game.text(cur.qs[i], r.v), x: r.x ? 1 : 0, v: r.v } : null)), people: count.n } : null,
     picks, me,
@@ -234,16 +235,17 @@ const R = {
     return { ok: true, me: await meData(await db.one('select * from users where id=$1', [u.id])) };
   },
   'GET img': async (req, res, b, url) => {
+    // 话题和活动的配图：编号换了就是新图，所以可以一直存在浏览器和 Vercel 的快取
+    if (url.searchParams.get('k') === 'pic') {
+      const p = await db.one('select ' + (url.searchParams.get('s') ? 'small' : 'data') + ' data from pics where id=$1', [String(url.searchParams.get('id') || '').slice(0, 40)]);
+      if (!p) throw new Oops('找不到图片', 404);
+      return sendJpeg(res, p.data, 'public, max-age=31536000, s-maxage=31536000, immutable');
+    }
     const k = url.searchParams.get('k') === 'bn' ? 'bn' : 'av', id = parseInt(url.searchParams.get('u'), 10) || 0;
     if (k === 'bn') { const u = await need(req); if (u.id !== id) throw new Oops('没有权限', 403); }
     const r = await db.one('select data from imgs where user_id=$1 and kind=$2', [id, k]);
     if (!r) throw new Oops('找不到图片', 404);
-    res.statusCode = 200;
-    res.setHeader('Content-Type', 'image/jpeg');
-    res.setHeader('X-Content-Type-Options', 'nosniff');
-    res.setHeader('Content-Security-Policy', "default-src 'none'");
-    res.setHeader('Cache-Control', k === 'bn' ? 'private, max-age=86400' : 'public, max-age=604800, immutable');
-    res.end(r.data);
+    sendJpeg(res, r.data, k === 'bn' ? 'private, max-age=86400' : 'public, max-age=604800, immutable');
   },
 
   'POST picks': async (req, res, b) => {
