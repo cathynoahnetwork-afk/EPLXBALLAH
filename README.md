@@ -13,13 +13,16 @@
 
 ## B. 接资料库
 
-1. 在 Vercel 打开这个 project → **Storage** → **Create Database** → 选 **Neon**。
-2. 地区选 **Singapore**，方案选 **Free**，建立后按 **Connect**，连到 `epl-classmate`。
-3. 它会自动加好 `DATABASE_URL`，不用自己填。
+1. 打开 https://vercel.com/marketplace/neon → **Install** → **Create New Neon Account** → **Continue**。
+2. **Choose Team**：选放这个网站的 team → **Continue**。
+3. **Configuration and Plan**：Region 选 **Singapore**（之后不能改）；**Auth 关掉**；Realtime 不用开；Plan 选 **Free** → **Continue**。
+4. **Confirmation**：名字可以填 `epl-classmate-db` → **Create** → **Continue**。
+5. **Connect a Project**：选这个网站的 project；Connection Name **留空**；不要勾 Create database branch → **Connect**。
+6. 它会自动加好 `DATABASE_URL`，不用自己填。
 
 ## C. 设后台密码
 
-1. Vercel 的 project → **Settings** → **Environment Variables**。
+1. 在 Vercel 打开这个 project，左边选 **Environment Variables**。
 2. Name 填 `ADMIN_PASSWORD`，Value 填你自己想的密码（**至少 10 个字**，不要跟别的地方一样）→ **Save**。
 3. 到 **Deployments** → 最上面那一个右边的 **⋯** → **Redeploy**。每次改 Environment Variables 之后都要这样做一次才会生效。
 4. 打开 `你的网址/admin.html`，用刚才的密码登录。
@@ -51,6 +54,10 @@ Message Central 的做法：
 5. 第一次充值之后，在它的后台把 brand name 改成 `EPL Classmate`。
 
 这些密码和 key 只填在 Vercel，不要写进文件、不要贴到聊天里。
+
+### 开放新加坡号码
+
+后台「设置」→「短信」→ 勾 **新加坡 +65** → 保存。开放前先用一个新加坡号码测试，确认短信收得到，而且发送者不是「Likely-SCAM」。
 
 ## F. 开放前的检查
 

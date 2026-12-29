@@ -141,7 +141,7 @@ const R = {
 
   'POST otp/send': async (req, res, b) => {
     const p = phone(b), site = await db.setting('site', {});
-    if (!(site.sms_cc || ['60']).includes(p.cc)) throw new Oops('目前只开放马来西亚手机号码注册');
+    if (!(site.sms_cc || ['60']).includes(p.cc)) throw new Oops('目前还没开放这个国家的手机号码');
     const last = await db.one('select extract(epoch from now()-created)::int s from otps where phone=$1 order by id desc limit 1', [p.full]);
     if (last && last.s < 60) throw new Oops('验证码刚刚发过了，' + (60 - last.s) + ' 秒后可以重发', 429, { wait: 60 - last.s });
     const user = await db.one('select id,banned from users where phone=$1', [p.full]);
