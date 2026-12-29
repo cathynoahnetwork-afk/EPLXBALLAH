@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>后台 · 英超同学会</title>
+<link rel="icon" type="image/png" href="assets/img/ball-lah-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+:root{--k:#101114;--y:#FFE000;--r:#C4161D;--g:#157347;--line:#E4E4E7;--mut:#5B5B63;--bg:#F4F4F2}
+body{margin:0;background:var(--bg);color:var(--k);font:15px/24px "Noto Sans SC",system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:#0B6EA8}
+h1,h2,h3,p{margin:0}
+h1{font-size:26px;line-height:36px;font-weight:900}
+h2{font-size:18px;line-height:28px;font-weight:900}
+h3{font-size:15px;line-height:24px;font-weight:800}
+small,.mut{font-size:14px;line-height:22px;color:var(--mut)}
+.app{display:grid;grid-template-columns:216px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;padding:20px 12px;background:var(--k);color:#fff;display:flex;flex-direction:column;gap:4px;overflow:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 10px 18px;font-weight:900;font-size:16px}
+.brand img{width:36px;height:36px;border-radius:99px}
+.side button,.side a{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;padding:0 14px;border:0;border-radius:12px;background:transparent;color:#E4E4E7;font-weight:700;text-align:left;text-decoration:none;cursor:pointer;white-space:nowrap}
+.side button:hover,.side a:hover{background:#26272C}
+.side button.on{background:var(--y);color:var(--k)}
+.side .n{min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--r);color:#fff;font-size:14px;line-height:22px;text-align:center}
+.side .sp{flex:1}
+.main{min-width:0;padding:28px 32px 80px;display:flex;flex-direction:column;gap:20px;max-width:1180px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.card{padding:22px 24px;border-radius:18px;background:#fff;display:flex;flex-direction:column;gap:14px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btw{justify-content:space-between}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.stat b{display:block;font-size:30px;line-height:38px;font-weight:900}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 18px;border:1.5px solid #C9C9CF;border-radius:12px;background:#fff;font-weight:800;cursor:pointer;text-decoration:none;color:var(--k)}
+.btn:hover{border-color:var(--k)}
+.btn.p{background:var(--k);border-color:var(--k);color:#fff}
+.btn.p:hover{background:#2A2B30}
+.btn.y{background:var(--y);border-color:var(--k)}
+.btn.d{color:var(--r);border-color:#E7B5B7}
+.btn.s{min-height:36px;padding:0 12px;font-size:14px}
+.btn.on{background:var(--k);border-color:var(--k);color:var(--y)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid #0B6EA8;outline-offset:2px}
+label.f{display:flex;flex-direction:column;gap:6px;min-width:0;font-weight:700}
+label.f > small{font-weight:400}
+input[type=text],input[type=password],input[type=number],input[type=datetime-local],input[type=url],input[type=email],input[type=search],select,textarea{width:100%;min-height:44px;padding:9px 12px;border:1.5px solid #C9C9CF;border-radius:12px;background:#fff;font-weight:400}
+textarea{min-height:92px;resize:vertical}
+.c2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.c3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tag{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:99px;background:#ECECEE;font-size:14px;font-weight:800;white-space:nowrap}
+.tag.g{background:#DDF3E6;color:#0F5A36}.tag.y{background:#FFF3A3;color:#5C4A00}.tag.r{background:#FBE1E2;color:#8F1016}.tag.k{background:var(--k);color:var(--y)}
+.note{padding:12px 16px;border-radius:12px;background:#FFF7C2;font-size:14px;line-height:22px}
+.note.r{background:#FBE1E2}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.step{padding:10px 12px;border-radius:12px;background:#F1F1F3;font-size:14px;line-height:20px;font-weight:700;color:var(--mut)}
+.step b{display:block;font-size:14px;color:inherit}
+.step.ok{background:#DDF3E6;color:#0F5A36}.step.now{background:var(--y);color:var(--k)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th,td{padding:10px 14px;text-align:left;font-size:14px;line-height:22px;border-top:1px solid var(--line);vertical-align:middle}
+th{border-top:0;color:var(--mut);font-weight:700;white-space:nowrap;background:#FAFAFA}
+td .row{flex-wrap:nowrap}
+.q{padding:16px;border:1.5px solid var(--line);border-radius:16px;display:flex;flex-direction:column;gap:12px}
+.mt{display:flex;align-items:center;gap:8px;font-weight:800}.mt img{width:30px;height:30px;object-fit:contain}
+.bar{position:relative;display:flex;justify-content:space-between;gap:10px;padding:6px 12px;border-radius:10px;background:#F4F4F5;overflow:hidden;font-size:14px}
+.bar i{position:absolute;inset:0 auto 0 0;background:#FFEE80}.bar span{position:relative}.bar.ok i{background:#B9E8CC}
+.list{display:flex;flex-direction:column;gap:10px}
+.chk{display:flex;gap:12px;align-items:flex-start}
+.chk i{flex:none;width:24px;height:24px;border-radius:99px;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:14px;background:#DDF3E6;color:#0F5A36}
+.chk.no i{background:#FBE1E2;color:#8F1016}
+.sw{display:flex;align-items:center;gap:10px;font-weight:700;min-height:44px}.sw input{width:22px;height:22px;accent-color:#101114}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--y)}
+.login form{width:min(400px,100%);padding:32px 28px;border-radius:24px;background:#fff;display:flex;flex-direction:column;gap:16px}
+.login img{width:64px;height:64px;border-radius:99px}
+.err{color:var(--r);font-weight:700;font-size:14px}
+.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:rgba(16,17,20,.55)}
+.modal > div{width:min(520px,100%);max-height:90vh;overflow:auto;padding:24px;border-radius:20px;background:#fff;display:flex;flex-direction:column;gap:14px}
+.toast{position:fixed;left:50%;bottom:28px;z-index:60;transform:translateX(-50%);max-width:92vw;padding:12px 20px;border-radius:14px;background:var(--k);color:#fff;font-weight:700}
+.toast.r{background:var(--r)}
+.code{font:900 22px/30px ui-monospace,monospace;letter-spacing:.12em}
+@media (max-width:900px){
+.app{grid-template-columns:minmax(0,1fr)}
+.side{position:sticky;z-index:20;height:auto;flex-direction:row;padding:8px;overflow-x:auto}
+.brand,.side .sp{display:none}.side button,.side a{width:auto;min-height:42px}
+.main{padding:18px 14px 80px}
+.card{padding:18px 16px}
+.grid,.c2,.c3{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function () {
+'use strict';
+var S = null, tab = 'home', cur = null, det = null, U = { q: '', p: 0, s: 'new', d: null }, C = { t: '', q: '', p: 0, d: null }, ed = null, modalOk = null, poll = null;
+var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+var e = function (v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+var tm = function (d) { if (!d) return ''; var t = new Date(new Date(d).getTime() + 288e5), p = function (n) { return String(n).padStart(2, '0'); }; return (t.getUTCMonth() + 1) + '月' + t.getUTCDate() + '日 ' + p(t.getUTCHours()) + ':' + p(t.getUTCMinutes()); };
+var logo = function (c) { return '<img src="assets/logos/' + e(c) + '.webp" alt="">'; };
+var TABS = [['home', '总览'], ['round', '每周功课'], ['hits', '8 连胜名单'], ['users', '用户'], ['topics', '话题和留言'], ['front', '首页和活动'], ['notice', '公告'], ['site', '设置'], ['log', '操作记录']];
+var ST = { pending: ['待领奖', 'y'], ok: ['已核实', 'g'], paid: ['已发奖', 'k'], skip: ['放弃', 'r'], reserve: ['候补', ''] };
+
+function api(m, p, b) {
+  return fetch('/api/admin/' + p, { method: m, credentials: 'same-origin', cache: 'no-store', headers: b ? { 'Content-Type': 'application/json' } : undefined, body: b ? JSON.stringify(b) : undefined }).then(function (r) {
+    return r.json().catch(function () { return {}; }).then(function (d) { if (r.ok) return d; var x = new Error(d.error || '连不上服务器，请再试一次'); x.d = d; x.status = r.status; if (r.status === 401 && d.login) { S = null; login(); } throw x; });
+  });
+}
+function toast(m, bad) { var o = $('.toast'); if (o) o.remove(); var t = document.createElement('div'); t.className = 'toast' + (bad ? ' r' : ''); t.setAttribute('role', 'status'); t.textContent = m; document.body.appendChild(t); setTimeout(function () { t.remove(); }, bad ? 6000 : 2600); }
+function fail(x) { toast(x.message, 1); }
+function load() { return api('GET', 'state').then(function (d) { S = d; draw(); }); }
+function post(p, b, ok) { return api('POST', p, b).then(function (r) { toast(ok || '已保存'); return load().then(function () { return r; }); }); }
+
+function ask(title, html, okText, danger, fn) {
+  shut();
+  var m = document.createElement('div'); m.className = 'modal'; m.innerHTML = '<div role="dialog" aria-modal="true"><h2>' + e(title) + '</h2>' + html + '<div class="row" style="justify-content:flex-end"><button class="btn" data-a="shut">取消</button><button class="btn ' + (danger ? 'd' : 'p') + '" data-a="modal-ok">' + e(okText) + '</button></div></div>';
+  document.body.appendChild(m); modalOk = fn; var f = $('input,textarea,button', m); if (f) f.focus();
+}
+function shut() { var m = $('.modal'); if (m) m.remove(); modalOk = null; }
+
+/* ---------- 登录 ---------- */
+function login(msg) {
+  clearInterval(poll); shut();
+  $('#root').innerHTML = '<div class="login"><form id="lf"><img src="assets/img/epl-classmate-badge.png" alt=""><h1>后台登录</h1><label class="f">管理密码<input type="password" id="pw" autocomplete="current-password" required></label>' + (msg ? '<p class="err" role="alert">' + e(msg) + '</p>' : '') + '<button class="btn p">登录</button></form></div>';
+  $('#pw').focus();
+}
+
+/* ---------- 外框 ---------- */
+function draw() {
+  if (!S) return;
+  var pend = S.hits.filter(function (h) { return h.st === 'pending'; }).length, y = window.scrollY;
+  $('#root').innerHTML = '<div class="app"><nav class="side" aria-label="后台"><div class="brand"><img src="assets/img/epl-classmate-badge.png" alt="">英超同学会后台</div>' +
+    TABS.map(function (t) { return '<button data-a="tab" data-v="' + t[0] + '" class="' + (tab === t[0] ? 'on' : '') + '"' + (tab === t[0] ? ' aria-current="page"' : '') + '>' + t[1] + (t[0] === 'hits' && pend ? '<span class="n">' + pend + '</span>' : '') + '</button>'; }).join('') +
+    '<span class="sp"></span><a href="index.html" target="_blank" rel="noopener">看网站</a><button data-a="logout">退出后台</button></nav><main class="main">' + V[tab]() + '</main></div>';
+  window.scrollTo(0, y);
+  var on = $('.side .on'); if (on && innerWidth <= 900) on.scrollIntoView({ block: 'nearest', inline: 'center' });
+  clearInterval(poll);
+  if (tab === 'home' && S.sms.which === 'test') poll = setInterval(function () { if (!document.hidden && !$('.modal') && tab === 'home') api('GET', 'state').then(function (d) { S = d; draw(); }).catch(function () {}); }, 6000);
+}
+function head(t, right) { return '<div class="top"><h1>' + t + '</h1><div class="row">' + (right || '') + '</div></div>'; }
+var btn = function (a, t, cls, data, dis) { return '<button class="btn ' + (cls || '') + '" data-a="' + a + '"' + Object.keys(data || {}).map(function (k) { return ' data-' + k + '="' + e(data[k]) + '"'; }).join('') + (dis ? ' disabled' : '') + '>' + t + '</button>'; };
+function live() { return S.rounds.filter(function (r) { return r.published; })[0] || null; }
+function rtag(r) { return !r.published ? '<span class="tag">草稿</span>' : (!r.closed ? '<span class="tag g">答题中</span>' : (!r.done ? '<span class="tag y">等填赛果</span>' : (!r.drawn ? '<span class="tag y">等抽奖</span>' : (!r.announced ? '<span class="tag y">等公布名单</span>' : '<span class="tag k">完成</span>')))); }
+function steps(r) {
+  var L = [['公布题目', r.published], ['截止', r.published && r.closed], ['填赛果', r.done], ['抽奖', r.drawn], ['通知得奖者', r.notified], ['公布名单', r.announced]], now = -1;
+  L.forEach(function (x, i) { if (now < 0 && !x[1]) now = i; });
+  return '<div class="steps">' + L.map(function (x, i) { return '<div class="step ' + (x[1] ? 'ok' : (i === now ? 'now' : '')) + '"><b>' + (i + 1) + '. ' + x[0] + '</b>' + (x[1] ? '完成' : (i === now ? '下一步' : '还没到')) + '</div>'; }).join('') + '</div>';
+}
+
+var V = {
+  home: function () {
+    var c = S.count, r = live(), draft = S.rounds.filter(function (x) { return !x.published; })[0];
+    var L = [
+      [S.sms.which !== 'test', '短信验证码', S.sms.which !== 'test' ? '使用 ' + S.sms.label + '。' : '现在是测试模式：不会发短信，验证码只显示在这一页。正式开放前，照教学接上短信服务。'],
+      [!!r && !r.closed, '本周功课', r && !r.closed ? '第 ' + r.no + ' 轮答题中，' + r.deadlineText + ' 截止。' : '还没有正在答题的功课。到「每周功课」填好题目，再按公布。'],
+      [!!S.site.org, '主办方名称', S.site.org ? S.site.org : '到「设置」填公司名称，会显示在用户协议和隐私政策。'],
+      [!!S.site.telegram, '领奖渠道', S.site.telegram || '到「设置」填 Telegram 链接。']];
+    return head('总览', btn('reload', '刷新')) +
+      S.rounds.filter(function (x) { return x.published && x.closed && !x.done && (!r || x.no !== r.no); }).map(function (x) { return '<div class="note row btw"><span>第 ' + x.no + ' 轮还有题目没填赛果。连胜会停在这里等，之后几轮的连胜先不更新。</span>' + btn('open-round', '去填', 's', { no: x.no }) + '</div>'; }).join('') +
+      (S.sms.error ? '<div class="note r row btw"><span><b>短信发送出错（' + tm(S.sms.error.at) + '）：</b>' + e(S.sms.error.msg) + '</span>' + btn('sms-clear', '知道了', 's') + '</div>' : '') +
+      '<div class="grid">' + [[c.users, '注册用户'], [c.new7, '7 天内新注册'], [r ? r.people : 0, r ? '第 ' + r.no + ' 轮已答齐' : '本周已答齐'], [c.comments, '话题留言']].map(function (x) { return '<div class="card stat"><div><b>' + x[0] + '</b><small>' + x[1] + '</small></div></div>'; }).join('') + '</div>' +
+      (r ? '<section class="card"><div class="row btw"><h2>第 ' + r.no + ' 轮进度</h2>' + btn('open-round', '打开这一轮', 'p s', { no: r.no }) + '</div>' + steps(r) + '</section>' : (draft ? '<section class="card"><h2>第 ' + draft.no + ' 轮还是草稿</h2><p class="mut">检查题目和截止时间，然后公布给球迷答题。</p><div>' + btn('open-round', '去检查并公布', 'p', { no: draft.no }) + '</div></section>' : '')) +
+      (S.sms.which === 'test' ? '<section class="card"><h2>测试验证码</h2><p class="mut">在网站登录页输入手机号码后，验证码会出现在这里（每 6 秒自动更新）。</p>' + (S.codes.length ? '<div class="tw"><table><tr><th>手机号</th><th>验证码</th><th>时间</th><th>状态</th></tr>' + S.codes.map(function (x) { return '<tr><td>' + e(x.phone) + '</td><td class="code">' + e(x.code) + '</td><td>' + tm(x.created) + '</td><td>' + (x.used ? '<span class="tag">已使用</span>' : (x.ok ? '<span class="tag g">可用</span>' : '<span class="tag">过期</span>')) + '</td></tr>'; }).join('') + '</table></div>' : '<p class="mut">最近 1 小时没有人要求验证码。</p>') + '</section>' : '') +
+      '<section class="card"><h2>开放前检查</h2><div class="list">' + L.map(function (x) { return '<div class="chk ' + (x[0] ? '' : 'no') + '"><i>' + (x[0] ? '✓' : '!') + '</i><div><h3>' + x[1] + '</h3><small>' + e(x[2]) + '</small></div></div>'; }).join('') + '</div></section>' +
+      '<section class="card"><h2>短信用量</h2><p>最近 24 小时发出 <b>' + c.otp1 + '</b> 条，本月 <b>' + c.otpm + '</b> 条。每天上限 ' + (S.site.sms_day || 500) + ' 条，可在「设置」改。</p></section>';
+  },
+
+  round: function () {
+    if (ed) return editor();
+    var L = S.rounds, r = L.filter(function (x) { return x.no === cur; })[0] || L[0];
+    if (r && (!det || det.no !== r.no)) { cur = r.no; det = { no: r.no, load: 1 }; fetchDet(); }
+    return head('每周功课', btn('new-round', '出新一轮题目', 'p')) +
+      '<div class="row">' + L.slice(0, 40).map(function (x) { return btn('pick-round', '第 ' + x.no + ' 轮', r && x.no === r.no ? 'on' : '', { no: x.no }); }).join('') + '</div>' + (r ? roundView(r) : '<section class="card"><p>还没有题目。按右上角「出新一轮题目」开始。</p></section>');
+  },
+
+  hits: function () {
+    var ok = S.hits.filter(function (h) { return h.st === 'ok' && !h.banned; }), won = S.phoneWins.filter(function (w) { return w.st !== 'skip'; })[0];
+    return head('8 连胜名单', '') + '<div class="note">连续答对 8 题的球迷会自动出现在这里。核对没有作弊或重复账号后按「通过」，就能参加 iPhone 抽奖。</div>' +
+      '<section class="card"><h2>iPhone 抽奖</h2>' + (won ? '' : '<p>目前 <b>' + new Set(ok.map(function (h) { return h.uid; })).size + '</b> 人审核通过。</p><div>' + btn('draw-phone', '从通过的人里抽 1 位', 'y', {}, !ok.length) + '</div>') +
+      (S.phoneWins.length ? '<div class="tw"><table><tr><th>昵称</th><th>手机号</th><th>状态</th><th>操作</th></tr>' + S.phoneWins.map(winRow).join('') + '</table></div>' : '') + '</section>' +
+      '<section class="card"><h2>达成记录（' + S.hits.length + '）</h2>' + (S.hits.length ? '<div class="tw"><table><tr><th>昵称</th><th>手机号</th><th>达成</th><th>状态</th><th>操作</th></tr>' + S.hits.map(function (h) { var t = { pending: ['待审核', 'y'], ok: ['通过', 'g'], no: ['不通过', 'r'] }[h.st]; return '<tr><td><b>' + e(h.name) + '</b>' + (h.banned ? ' <span class="tag r">已停用</span>' : '') + '</td><td>' + e(h.phone) + '</td><td>第 ' + h.round + ' 轮第 ' + h.q + ' 题</td><td><span class="tag ' + t[1] + '">' + t[0] + '</span></td><td><div class="row">' + (h.st !== 'ok' ? btn('hit', '通过', 's', { id: h.id, v: 'ok' }) : '') + (h.st !== 'no' ? btn('hit', '不通过', 's d', { id: h.id, v: 'no' }) : '') + '</div></td></tr>'; }).join('') + '</table></div>' : '<p class="mut">还没有人达成。</p>') + '</section>';
+  },
+
+  users: function () {
+    if (!U.d) { U.d = { load: 1 }; fetchUsers(); }
+    var d = U.d;
+    return head('用户', '<a class="btn" href="/api/admin/export?t=users">下载 Excel 名单（CSV）</a>') +
+      '<section class="card"><form class="row" data-f="user-search"><input type="search" name="q" value="' + e(U.q) + '" placeholder="搜昵称或手机号" aria-label="搜昵称或手机号" style="flex:1;min-width:180px"><select name="s" aria-label="排序" style="width:auto"><option value="new"' + (U.s === 'new' ? ' selected' : '') + '>最新注册</option><option value="streak"' + (U.s === 'streak' ? ' selected' : '') + '>连胜最多</option><option value="seen"' + (U.s === 'seen' ? ' selected' : '') + '>最近上线</option></select><button class="btn p">搜索</button></form>' +
+      (d.load ? '<p class="mut">读取中…</p>' : '<p class="mut">共 ' + d.n + ' 位</p>' + (d.rows.length ? '<div class="tw"><table><tr><th>昵称</th><th>手机号</th><th>主队</th><th>连胜</th><th>答对</th><th>注册</th><th></th></tr>' + d.rows.map(function (u) { return '<tr><td><b>' + e(u.name) + '</b>' + (u.banned ? ' <span class="tag r">已停用</span>' : '') + (u.wins ? ' <span class="tag y">中奖 ' + u.wins + '</span>' : '') + '</td><td>' + e(u.phone) + '</td><td>' + e(u.club) + '</td><td>' + u.streak + '（最长 ' + u.best + '）</td><td>' + u.ok + '/' + u.tot + '</td><td>' + tm(u.created) + '</td><td>' + btn('user', '管理', 's', { id: u.id }) + '</td></tr>'; }).join('') + '</table></div>' : '<p class="mut">没有找到。</p>') +
+      '<div class="row">' + btn('user-page', '上一页', 's', { v: -1 }, U.p < 1) + '<small>第 ' + (U.p + 1) + ' 页</small>' + btn('user-page', '下一页', 's', { v: 1 }, (U.p + 1) * 50 >= d.n) + '</div>') + '</section>';
+  },
+
+  topics: function () {
+    if (!C.d) { C.d = { load: 1 }; fetchComments(); }
+    var on = S.topics.filter(function (t) { return t.live; }), d = C.d;
+    return head('话题和留言', btn('topic', '开新话题', 'p')) +
+      '<section class="card"><h2>话题</h2><p class="mut">网站会显示公开中的话题，建议 2 到 3 个。首页只显示前 3 个。</p><div class="tw"><table><tr><th>标题</th><th>留言</th><th>状态</th><th></th></tr>' + S.topics.map(function (t, i) { return '<tr><td><b>' + e(t.title) + '</b><br><small>' + e(t.date) + '</small></td><td>' + t.n + '</td><td>' + (t.live ? '<span class="tag g">公开中</span>' : '<span class="tag">已收起</span>') + '</td><td><div class="row">' + (t.live && i > 0 ? btn('topic-up', '往上移', 's', { id: t.id }) : '') + btn('topic', '编辑', 's', { id: t.id }) + btn('topic-live', t.live ? '收起' : '公开', 's', { id: t.id }) + btn('topic-del', '删除', 's d', { id: t.id }) + '</div></td></tr>'; }).join('') + '</table></div></section>' +
+      '<section class="card"><h2>留言</h2><form class="row" data-f="cm-search"><select name="t" aria-label="话题" style="width:auto;max-width:260px"><option value="">全部话题</option>' + S.topics.map(function (t) { return '<option value="' + e(t.id) + '"' + (C.t === t.id ? ' selected' : '') + '>' + e(t.title.slice(0, 18)) + '</option>'; }).join('') + '</select><input type="search" name="q" value="' + e(C.q) + '" placeholder="搜内容或昵称" aria-label="搜内容或昵称" style="flex:1;min-width:160px"><button class="btn p">搜索</button></form>' +
+      (d.load ? '<p class="mut">读取中…</p>' : (d.rows.length ? '<div class="tw"><table><tr><th>内容</th><th>昵称</th><th>时间</th><th></th></tr>' + d.rows.map(function (c) { return '<tr' + (c.hidden ? ' style="opacity:.55"' : '') + '><td style="min-width:240px;white-space:pre-wrap;overflow-wrap:anywhere">' + e(c.body) + (c.hidden ? ' <span class="tag r">已隐藏</span>' : '') + '</td><td>' + e(c.name) + '</td><td style="white-space:nowrap">' + tm(c.at) + '</td><td><div class="row">' + btn('cm', c.hidden ? '恢复' : '隐藏', 's', { id: c.id, v: c.hidden ? 'show' : 'hide' }) + btn('cm', '删除', 's d', { id: c.id, v: 'delete' }) + (c.banned ? '' : btn('ban-from', '停用账号', 's d', { id: c.uid, n: c.name })) + '</div></td></tr>'; }).join('') + '</table></div>' : '<p class="mut">没有留言。</p>') + '<div class="row">' + btn('cm-page', '上一页', 's', { v: -1 }, C.p < 1) + '<small>第 ' + (C.p + 1) + ' 页</small>' + btn('cm-page', '下一页', 's', { v: 1 }, !d.more) + '</div>') + '</section>';
+  },
+
+  front: function () {
+    return head('首页和活动', '') + '<form class="card" data-f="talk"><div class="row btw"><h2>首页学长对白</h2>' + btn('talk-add', '加一句', 's', { }) + '</div><p class="mut">按顺序轮流播。每句最多两行，每行 14 个字以内最好看。想换行就按 Enter。</p><div class="list" id="talks">' + S.talk.map(talkRow).join('') + '</div><div><button class="btn p">保存对白</button></div></form>' +
+      '<form class="card" data-f="events"><div class="row btw"><h2>活动页</h2>' + btn('ev-add', '加一个活动', 's', {}) + '</div><p class="mut">链接留空，按钮会显示成还没开放。全部删掉，页面只显示「敬请期待」。</p><div class="list" id="evs">' + S.events.map(evRow).join('') + '</div><div><button class="btn p">保存活动</button></div></form>';
+  },
+
+  notice: function () {
+    return head('公告', '') + '<form class="card" data-f="notice"><h2>发公告</h2><p class="mut">会出现在每位用户的通知铃铛里。</p><label class="f">标题<input type="text" name="title" maxlength="40" required placeholder="例如：第 12 集 Podcast 上线了"></label><label class="f">内容<textarea name="body" maxlength="160" required></textarea></label><label class="f">链接（可以不填）<input type="url" name="link" placeholder="https://"></label><div><button class="btn p">发出公告</button></div></form>' +
+      '<section class="card"><h2>已发公告</h2>' + (S.notices.length ? '<div class="tw"><table><tr><th>标题</th><th>内容</th><th>时间</th><th></th></tr>' + S.notices.map(function (n) { return '<tr><td><b>' + e(n.title) + '</b></td><td>' + e(n.body) + '</td><td style="white-space:nowrap">' + tm(n.at) + '</td><td>' + btn('notice-del', '删除', 's d', { id: n.id }) + '</td></tr>'; }).join('') + '</table></div>' : '<p class="mut">还没有公告。</p>') + '</section>';
+  },
+
+  site: function () {
+    var s = S.site, cc = s.sms_cc || ['60'];
+    return head('设置', '') + '<form class="card" data-f="site"><h2>主办方</h2><div class="c2"><label class="f">公司名称和注册号<input type="text" name="org" maxlength="80" value="' + e(s.org) + '"><small>显示在用户协议和隐私政策。</small></label><label class="f">联络邮箱（可以不填）<input type="email" name="email" maxlength="80" value="' + e(s.email) + '"></label></div>' +
+      '<label class="f">领奖的 Telegram 链接<input type="url" name="telegram" required value="' + e(s.telegram) + '"><small>中奖弹窗、通知和用户协议都用这条。</small></label>' +
+      '<h2>抽奖</h2><div class="c2"><label class="f">每周抽几位<input type="number" name="winners" min="1" max="100" value="' + (s.winners || 10) + '"></label><label class="f">候补几位<input type="number" name="reserves" min="0" max="100" value="' + (s.reserves === undefined ? 10 : s.reserves) + '"></label></div><small>改人数后，记得规则页写的「10 位」也要一起改。</small>' +
+      '<h2>开关</h2><label class="sw"><input type="checkbox" name="signup"' + (s.signup !== false ? ' checked' : '') + '>开放新用户注册</label><label class="sw"><input type="checkbox" name="comments"' + (s.comments !== false ? ' checked' : '') + '>开放话题留言</label>' +
+      '<h2>短信</h2><p class="mut">目前使用：' + e(S.sms.label) + '</p><div class="row">' + [['60', '马来西亚'], ['65', '新加坡'], ['62', '印尼'], ['66', '泰国'], ['86', '中国'], ['852', '香港'], ['886', '台湾'], ['44', '英国']].map(function (x) { return '<label class="sw"><input type="checkbox" name="cc" value="' + x[0] + '"' + (cc.indexOf(x[0]) > -1 ? ' checked' : '') + '>' + x[1] + ' +' + x[0] + '</label>'; }).join('') + '</div><small>只勾需要的国家。外国号码的短信比较贵，也常被用来刷短信费。</small>' +
+      '<label class="f" style="max-width:280px">每天最多发几条短信<input type="number" name="sms_day" min="1" max="100000" value="' + (s.sms_day || 500) + '"></label>' +
+      '<h2>留言屏蔽词</h2><label class="f"><textarea name="badwords" placeholder="一行一个，或用逗号分开">' + e(S.badwords.join('\n')) + '</textarea></label><div><button class="btn p">保存设置</button></div></form>';
+  },
+
+  log: function () { return head('操作记录', '') + '<section class="card"><p class="mut">最近 100 条。</p><div class="tw"><table><tr><th>时间</th><th>操作</th><th>内容</th><th>IP</th></tr>' + S.logs.map(function (l) { return '<tr><td style="white-space:nowrap">' + tm(l.at) + '</td><td style="white-space:nowrap"><b>' + e(l.act) + '</b></td><td>' + e(l.detail) + '</td><td>' + e(l.ip) + '</td></tr>'; }).join('') + '</table></div></section>'; }
+};
+
+/* ---------- 功课 ---------- */
+function qText(q) { return '<div class="mt">' + logo(q.h) + e(S.clubs[q.h]) + ' <span class="mut">vs</span> ' + logo(q.a) + e(S.clubs[q.a]) + '</div><p>' + e(q.ask) + '</p>'; }
+function resText(q, r) { if (!r) return ''; if (r.x) return '作废'; if (q.type === 'wdl') return r.v === 'H' ? S.clubs[q.h] + '胜' : (r.v === 'A' ? S.clubs[q.a] + '胜' : '平局'); if (q.type === 'score') return r.v.h + ' : ' + r.v.a; var o = (q.opts || []).filter(function (x) { return x[0] === r.v; })[0]; return o ? o[1] : ''; }
+function resForm(r, i) {
+  var q = r.qs[i], v = r.res[i], out = '';
+  if (q.type === 'score') out = '<form class="row" data-f="score" data-no="' + r.no + '" data-q="' + (i + 1) + '"><span>' + e(S.clubs[q.h]) + '</span><input type="number" name="h" min="0" max="20" required style="width:76px" aria-label="主队进球" value="' + (v && !v.x ? v.v.h : '') + '"><b>:</b><input type="number" name="a" min="0" max="20" required style="width:76px" aria-label="客队进球" value="' + (v && !v.x ? v.v.a : '') + '"><span>' + e(S.clubs[q.a]) + '</span><button class="btn p s">保存比分</button></form>';
+  else out = '<div class="row">' + (q.type === 'wdl' ? [['H', S.clubs[q.h] + '胜'], ['D', '平局'], ['A', S.clubs[q.a] + '胜']] : q.opts).map(function (o) { return btn('res', e(o[1]), v && v.v === o[0] ? 'on' : '', { no: r.no, q: i + 1, v: o[0] }); }).join('') + '</div>';
+  return out + '<div class="row"><small>' + (v ? '目前：<b>' + e(resText(q, v)) + '</b>' : '还没填') + '</small>' + (v && v.x ? '' : btn('res-x', '这题作废', 's d', { no: r.no, q: i + 1 })) + (v ? btn('res-clear', '清除', 's', { no: r.no, q: i + 1 }) : '') + '</div>';
+}
+function winRow(w) {
+  var t = ST[w.st];
+  return '<tr>' + (w.pos !== undefined ? '<td>' + w.pos + '</td>' : '') + '<td><b>' + e(w.name) + '</b>' + (w.banned ? ' <span class="tag r">已停用</span>' : '') + (w.note ? '<br><small>' + e(w.note) + '</small>' : '') + '</td><td>' + e(w.phone) + '</td><td><span class="tag ' + t[1] + '">' + t[0] + '</span></td><td><div class="row">' +
+    (w.st === 'pending' ? btn('win', '已核实', 's', { id: w.id, v: 'ok' }) : '') + (w.st === 'ok' || w.st === 'pending' ? btn('win', '已发奖', 's', { id: w.id, v: 'paid' }) + btn('win', '放弃', 's d', { id: w.id, v: 'skip' }) : '') + (w.st !== 'reserve' ? btn('win-note', '备注', 's', { id: w.id, v: w.st, n: w.note }) : '') + '</div></td></tr>';
+}
+function roundView(r) {
+  var d = det && !det.load && det.no === r.no ? det : null, ready = d ? d.people.filter(function (p) { return p.a[0] && p.a[1] && !p.banned; }).length : r.people;
+  var o = '<section class="card"><div class="row btw"><div class="row"><h2>第 ' + r.no + ' 轮</h2>' + rtag(r) + '</div><div class="row">' + (!r.drawn ? btn('edit-round', '编辑题目', 's', { no: r.no }) : '') + (!r.published ? btn('pub', '公布给球迷', 'y s', { no: r.no }) + btn('del-round', '删除草稿', 's d', { no: r.no }) : (!r.closed && !r.people ? btn('unpub', '收回', 's', { no: r.no }) : '')) + '</div></div>' + steps(r) +
+    '<p>截止：<b>' + e(r.deadlineText) + '</b>（马来西亚时间）　比赛日期：' + e(r.dates || '没填') + '　奖品：' + e(r.prize) + '</p><div class="c2">' + r.qs.map(function (q, i) { return '<div class="q"><h3>第 ' + (i + 1) + ' 题 · ' + { wdl: '猜胜平负', score: '猜比分', custom: '选择题' }[q.type] + '</h3>' + qText(q) + (r.published && r.closed ? '<h3>赛果</h3>' + resForm(r, i) : '') + '</div>'; }).join('') + '</div>' +
+    (r.published && r.closed ? '<small>填好赛果后，每个人的连胜和排行榜会立刻重新计算。填错了可以直接改。</small>' : '') + '</section>';
+  if (!r.published) return o;
+  if (r.closed) o += '<section class="card"><div class="row btw"><h2>周抽奖</h2><a class="btn s" href="/api/admin/export?t=winners">下载得奖记录</a></div>' + (!r.drawn ? '<p>答齐两题、可以抽奖的有 <b>' + ready + '</b> 人。系统会随机抽出 ' + (S.site.winners || 10) + ' 位，再排好 ' + (S.site.reserves === undefined ? 10 : S.site.reserves) + ' 位候补。</p><div>' + btn('draw', '开始抽奖', 'y', { no: r.no }, !ready) + '</div>' :
+      '<p>从 <b>' + r.pool + '</b> 人里抽出。按「放弃」后，候补会自动递补。</p><div class="row">' + (r.notified ? '<span class="tag g">已通知得奖者</span>' : btn('notify', '通知得奖者', 'p', { no: r.no })) + (r.announced ? '<span class="tag g">名单已公布</span>' + btn('unann', '收起名单', 's', { no: r.no }) : btn('ann', '在网站公布名单', '', { no: r.no })) + (!r.notified && !r.announced ? btn('redo', '取消结果重抽', 's d', { no: r.no }) : '') + '</div><small>通知后，得奖者打开网站会看到「恭喜中奖」和领奖链接。公布后，所有人都能在排行榜页看到得奖昵称。</small>' +
+      (d ? '<div class="tw"><table><tr><th>顺序</th><th>昵称</th><th>手机号</th><th>状态</th><th>操作</th></tr>' + d.winners.map(winRow).join('') + '</table></div>' : '<p class="mut">读取中…</p>')) + '</section>';
+  o += '<section class="card"><div class="row btw"><h2>答题情况</h2><a class="btn s" href="/api/admin/export?t=round&no=' + r.no + '">下载名单（CSV）</a></div>' + (!d ? '<p class="mut">读取中…</p>' : '<div class="c2">' + d.dist.map(function (x, i) { var n = x.reduce(function (a, y) { return a + y.n; }, 0); return '<div class="list"><h3>第 ' + (i + 1) + ' 题（' + n + ' 人）</h3>' + (x.length ? x.slice(0, 8).map(function (y) { return '<div class="bar ' + (y.ok ? 'ok' : '') + '"><i style="width:' + Math.round(y.n * 100 / n) + '%"></i><span>' + e(y.t) + (y.ok ? '（正确）' : '') + '</span><span>' + y.n + ' 人 · ' + Math.round(y.n * 100 / n) + '%</span></div>'; }).join('') : '<p class="mut">还没有人答。</p>') + '</div>'; }).join('') + '</div>' +
+    (d.people.length ? '<div class="tw" style="max-height:420px;overflow:auto"><table><tr><th>昵称</th><th>手机号</th><th>第 1 题</th><th>第 2 题</th><th>最后提交</th></tr>' + d.people.slice(0, 300).map(function (p) { return '<tr><td><b>' + e(p.name) + '</b></td><td>' + e(p.phone) + '</td><td>' + e(p.a[0] || '—') + '</td><td>' + e(p.a[1] || '—') + '</td><td style="white-space:nowrap">' + tm(p.at) + '</td></tr>'; }).join('') + '</table></div>' + (d.people.length > 300 ? '<small>这里只列最近 300 位，完整名单请下载。</small>' : '') : '')) + '</section>';
+  return o;
+}
+function fetchDet() { var no = cur; api('GET', 'round/detail?no=' + no).then(function (d) { if (cur === no) { det = d; if (tab === 'round' && !ed) draw(); } }).catch(fail); }
+function fetchUsers() { api('GET', 'users?q=' + encodeURIComponent(U.q) + '&p=' + U.p + '&s=' + U.s).then(function (d) { U.d = d; if (tab === 'users') draw(); }).catch(fail); }
+function fetchComments() { api('GET', 'comments?t=' + encodeURIComponent(C.t) + '&q=' + encodeURIComponent(C.q) + '&p=' + C.p).then(function (d) { C.d = d; if (tab === 'topics') draw(); }).catch(fail); }
+
+var club = function (n, v) { return '<select name="' + n + '" required><option value="">选球队</option>' + Object.keys(S.clubs).map(function (c) { return '<option value="' + c + '"' + (v === c ? ' selected' : '') + '>' + S.clubs[c] + '</option>'; }).join('') + '</select>'; };
+function editor() {
+  var r = ed;
+  return head(r.isNew ? '出新一轮题目' : '编辑第 ' + r.no + ' 轮', '') + '<form class="card" data-f="round"><div class="c3"><label class="f">第几轮<input type="number" name="no" min="1" max="999" required value="' + e(r.no) + '"' + (r.isNew ? '' : ' readonly') + '></label><label class="f">截止时间（马来西亚时间）<input type="datetime-local" name="deadline" required value="' + e(r.deadline) + '"><small>用这一轮第一场的开赛时间。</small></label><label class="f">比赛日期<input type="text" name="dates" maxlength="30" value="' + e(r.dates) + '" placeholder="例如 1月3日–5日"></label></div>' +
+    [0, 1].map(function (i) { var q = r.qs[i] || {}; return '<fieldset class="q" style="margin:0"><legend><h3>第 ' + (i + 1) + ' 题</h3></legend><div class="c3"><label class="f">题目形式<select name="type' + i + '" data-c="qtype" data-i="' + i + '"><option value="wdl"' + (q.type === 'wdl' ? ' selected' : '') + '>猜胜平负</option><option value="score"' + (q.type === 'score' ? ' selected' : '') + '>猜比分</option><option value="custom"' + (q.type === 'custom' ? ' selected' : '') + '>选择题</option></select></label><label class="f">主队' + club('h' + i, q.h) + '</label><label class="f">客队' + club('a' + i, q.a) + '</label></div><label class="f">问题<input type="text" name="ask' + i + '" maxlength="60" value="' + e(q.ask) + '" placeholder="留空会自动写"></label><label class="f" data-o="' + i + '"' + (q.type === 'custom' ? '' : ' hidden') + '>选项（一行一个，2 到 6 个）<textarea name="opts' + i + '" placeholder="阿森纳先进球&#10;切尔西先进球&#10;没有进球">' + e((q.opts || []).map(function (o) { return o[1]; }).join('\n')) + '</textarea></label></fieldset>'; }).join('') +
+    '<label class="f" style="max-width:360px">本轮奖品<input type="text" name="prize" maxlength="40" value="' + e(r.prize || 'RM50 TNG Credit') + '"></label><div class="row"><button class="btn p">' + (r.published ? '保存修改' : '保存草稿') + '</button>' + (r.published ? '' : '<button class="btn y" name="go" value="1">保存并公布</button>') + btn('ed-cancel', '取消', '') + '</div></form>';
+}
+function talkRow(t) { return '<div class="row" data-row><select aria-label="谁说" style="width:auto"><option value="l"' + (t[0] === 'l' ? ' selected' : '') + '>阿碌</option><option value="r"' + (t[0] === 'r' ? ' selected' : '') + '>阿柒</option></select><textarea aria-label="对白" maxlength="60" rows="2" style="flex:1;min-width:180px;min-height:64px">' + e(t[1]) + '</textarea>' + btn('row-up', '上移', 's') + btn('row-del', '删除', 's d') + '</div>'; }
+function evRow(x) { return '<div class="q" data-row><div class="c3"><label class="f">配图<select data-k="type"><option value="ig"' + (x.type === 'ig' ? ' selected' : '') + '>留言活动</option><option value="game"' + (x.type === 'game' ? ' selected' : '') + '>小游戏</option></select></label><label class="f">小标签<input type="text" data-k="tag" maxlength="12" value="' + e(x.tag) + '"></label><label class="f">标题<input type="text" data-k="title" maxlength="24" value="' + e(x.title) + '"></label></div><label class="f">一句说明<input type="text" data-k="desc" maxlength="60" value="' + e(x.desc) + '"></label><div class="c2"><label class="f">按钮文字<input type="text" data-k="btn" maxlength="12" value="' + e(x.btn) + '"></label><label class="f">链接<input type="url" data-k="link" value="' + e(x.link) + '" placeholder="https://"></label></div><div>' + btn('row-del', '删除这个活动', 's d') + '</div></div>'; }
+function topicForm(t) {
+  t = t || { logos: [], pin_by: 'l', live: true };
+  ask(t.id ? '编辑话题' : '开新话题', '<form data-f="topic" data-id="' + e(t.id) + '" class="list"><label class="f">标题<input type="text" name="title" maxlength="60" required value="' + e(t.title) + '"></label><label class="f">说明<textarea name="desc" maxlength="160">' + e(t.desc) + '</textarea></label><div class="c2"><label class="f">队徽 1' + club('l1', t.logos[0]).replace(' required', '') + '</label><label class="f">队徽 2' + club('l2', t.logos[1]).replace(' required', '') + '</label></div><div class="c2"><label class="f">置顶留言由谁说<select name="pin_by"><option value="l">阿碌学长</option><option value="r"' + (t.pin_by === 'r' ? ' selected' : '') + '>阿柒学长</option></select></label><label class="f">日期<input type="text" name="date" maxlength="20" value="' + e(t.date) + '" placeholder="留空 = 今天"></label></div><label class="f">置顶留言<textarea name="pin" maxlength="120">' + e(t.pin) + '</textarea></label><label class="sw"><input type="checkbox" name="live"' + (t.live ? ' checked' : '') + '>在网站公开</label></form>', '保存', false, function () {
+    var f = $('.modal form'); if (!f.reportValidity()) return; var v = f.elements;
+    api('POST', 'topic', { id: t.id || '', title: v.title.value, desc: v.desc.value, logos: [v.l1.value, v.l2.value].filter(Boolean), pin_by: v.pin_by.value, pin: v.pin.value, date: v.date.value, live: v.live.checked }).then(function () { shut(); toast('话题已保存'); return load(); }).catch(fail);
+  });
+}
+function saveRound(f, reset) {
+  var v = f.elements, qs = [0, 1].map(function (i) { var t = v['type' + i].value, h = v['h' + i].value, a = v['a' + i].value, k = v['ask' + i].value.trim(); if (!k && h && a) k = t === 'wdl' ? S.clubs[h] + '主场迎战' + S.clubs[a] + '，谁会赢？' : S.clubs[h] + ' vs ' + S.clubs[a] + (t === 'score' ? '，全场比分是？' : '，结果会是？'); return { type: t, h: h, a: a, ask: k, opts: v['opts' + i].value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean) }; });
+  var no = +v.no.value, go = f.dataset.go === '1';
+  return api('POST', 'round', { no: no, isNew: !!ed.isNew, deadline: v.deadline.value, dates: v.dates.value, prize: v.prize.value, qs: qs, reset: !!reset }).then(function () { return go ? api('POST', 'round/publish', { no: no, on: true }) : null; }).then(function () { ed = null; cur = no; det = null; toast(go ? '第 ' + no + ' 轮已公布' : '已保存'); return load(); }).catch(function (x) {
+    if (x.d && x.d.need === 'reset') { ask('要改题目吗？', '<p>' + e(x.message) + '</p>', '改题目并清掉答案', true, function () { shut(); saveRound(f, true); }); return; }
+    // 草稿已存好但公布不了：留在编辑页，下次当作修改
+    if (go && S && !/已经有了/.test(x.message)) api('GET', 'state').then(function (d) { S = d; if (d.rounds.some(function (r) { return r.no === no; })) { ed.isNew = false; } });
+    fail(x);
+  });
+}
+
+/* ---------- 点按 ---------- */
+var A = {
+  tab: function (d) { tab = d.v; ed = null; U.d = null; C.d = null; det = null; try { history.replaceState(null, '', '#' + tab); } catch (x) {} window.scrollTo(0, 0); draw(); load().catch(fail); },
+  reload: function () { load().then(function () { toast('已刷新'); }).catch(fail); },
+  logout: function () { api('POST', 'logout', {}).then(function () { S = null; login(); }).catch(fail); },
+  shut: shut, 'modal-ok': function () { if (modalOk) modalOk(); },
+  'sms-clear': function () { post('sms/clear', {}, '好的').catch(fail); },
+  'open-round': function (d) { tab = 'round'; cur = +d.no; det = null; ed = null; draw(); window.scrollTo(0, 0); }, 'pick-round': function (d) { cur = +d.no; det = null; draw(); },
+  'new-round': function () { var m = S.rounds.reduce(function (a, r) { return Math.max(a, r.no); }, 0); ed = { isNew: true, no: m + 1, deadline: '', dates: '', qs: [{ type: 'wdl' }, { type: 'score' }], prize: 'RM50 TNG Credit' }; draw(); window.scrollTo(0, 0); },
+  'edit-round': function (d) { ed = S.rounds.filter(function (r) { return r.no === +d.no; })[0]; draw(); window.scrollTo(0, 0); }, 'ed-cancel': function () { ed = null; draw(); },
+  pub: function (d) { var r = S.rounds.filter(function (x) { return x.no === +d.no; })[0]; ask('公布第 ' + d.no + ' 轮？', '<p>公布后，球迷马上可以答题。</p><p>截止时间：<b>' + e(r.deadlineText) + '</b>（马来西亚时间）</p>', '公布', false, function () { shut(); post('round/publish', { no: +d.no, on: true }, '已公布').catch(fail); }); },
+  unpub: function (d) { post('round/publish', { no: +d.no, on: false }, '已收回成草稿').catch(fail); },
+  'del-round': function (d) { ask('删除第 ' + d.no + ' 轮草稿？', '<p>删除后不能恢复。</p>', '删除', true, function () { shut(); cur = null; det = null; post('round/delete', { no: +d.no }, '已删除').catch(fail); }); },
+  res: function (d) { det = null; post('round/result', { no: +d.no, q: +d.q, v: d.v }, '赛果已保存，连胜已更新').catch(fail); },
+  'res-x': function (d) { ask('第 ' + d.q + ' 题作废？', '<p>这题会跳过，不影响任何人的连胜。答齐两题的人还是可以抽奖。</p>', '作废这题', true, function () { shut(); det = null; post('round/result', { no: +d.no, q: +d.q, cancel: true }, '已作废').catch(fail); }); },
+  'res-clear': function (d) { det = null; post('round/result', { no: +d.no, q: +d.q, clear: true }, '已清除').catch(fail); },
+  draw: function (d) { ask('开始第 ' + d.no + ' 轮抽奖？', '<p>系统会随机抽出得奖者和候补，结果会记在操作记录里。</p>', '抽奖', false, function () { shut(); det = null; api('POST', 'draw', { no: +d.no }).then(function (r) { toast('从 ' + r.pool + ' 人里抽出 ' + r.n + ' 位'); return load(); }).catch(fail); }); },
+  redo: function (d) { ask('取消结果重新抽？', '<p>原本的名单会作废，并留在操作记录里。请输入「重抽」确认。</p><input type="text" id="cf" aria-label="输入重抽">', '取消原本结果', true, function () { var v = $('#cf').value.trim(); det = null; api('POST', 'draw/redo', { no: +d.no, confirm: v }).then(function () { shut(); toast('已取消，可以重新抽'); return load(); }).catch(fail); }); },
+  notify: function (d) { ask('通知得奖者？', '<p>得奖者打开网站会看到「恭喜中奖」，点进去到这里领奖：</p><p><b>' + e(S.site.telegram) + '</b></p>', '通知', false, function () { shut(); det = null; post('round/notify', { no: +d.no }, '已通知').catch(fail); }); },
+  ann: function (d) { ask('公布得奖名单？', '<p>所有人都能在排行榜页看到得奖昵称，还没核实的会标「审核中」。还没通知的得奖者也会一起收到通知。</p>', '公布', false, function () { shut(); det = null; post('round/announce', { no: +d.no, on: true }, '已公布').catch(fail); }); },
+  unann: function (d) { det = null; post('round/announce', { no: +d.no, on: false }, '已收起').catch(fail); },
+  win: function (d) { var go = function () { shut(); det = null; api('POST', 'winner', { id: +d.id, st: d.v }).then(function (r) { toast(r.next ? '已放弃，由 ' + r.next + ' 递补' : '已更新'); return load(); }).catch(fail); }; if (d.v === 'skip') ask('标记为放弃？', '<p>候补第一位会自动递补。这个动作不能还原。</p>', '标记放弃', true, go); else go(); },
+  'win-note': function (d) { ask('备注', '<input type="text" id="nt" maxlength="120" aria-label="备注" value="' + e(d.n) + '" placeholder="例如：TNG 号码、转账编号">', '保存', false, function () { var v = $('#nt').value; shut(); det = null; post('winner', { id: +d.id, st: d.v, note: v }).catch(fail); }); },
+  hit: function (d) { post('hit', { id: +d.id, st: d.v }, '已更新').catch(fail); },
+  'draw-phone': function () { ask('抽出 iPhone 得主？', '<p>会从审核通过的 8 连胜球迷里随机抽 1 位。</p>', '抽奖', false, function () { shut(); api('POST', 'draw/phone', {}).then(function (r) { toast('从 ' + r.pool + ' 人里抽中 ' + r.name); return load(); }).catch(fail); }); },
+  'user-page': function (d) { U.p = Math.max(0, U.p + +d.v); U.d = null; draw(); }, 'cm-page': function (d) { C.p = Math.max(0, C.p + +d.v); C.d = null; draw(); },
+  user: function (d) {
+    var u = U.d.rows.filter(function (x) { return x.id === +d.id; })[0];
+    ask(u.name, '<p>' + e(u.phone) + ' · ' + e(u.club) + '<br>最近上线 ' + tm(u.seen) + ' · 留言 ' + u.cm + ' 条 · 中奖 ' + u.wins + ' 次</p><label class="f">昵称<input type="text" id="un" maxlength="16" value="' + e(u.name) + '"></label><div class="row">' + btn('u-do', u.banned ? '恢复账号' : '停用账号', u.banned ? 's' : 's d', { id: u.id, v: u.banned ? 'unban' : 'ban' }) + (u.custom ? btn('u-do', '移除上传的头像', 's', { id: u.id, v: 'resetav' }) : '') + btn('u-del', '删除账号', 's d', { id: u.id, n: u.name }) + '</div><small>停用后，对方不能登录、不参加抽奖，昵称和留言也不再显示。</small>', '保存昵称', false, function () { var n = $('#un').value; api('POST', 'user', { id: u.id, act: 'rename', name: n }).then(function () { shut(); U.d = null; toast('昵称已改'); return load(); }).catch(fail); });
+  },
+  'u-do': function (d) { api('POST', 'user', { id: +d.id, act: d.v }).then(function () { shut(); U.d = null; toast('已更新'); return load(); }).catch(fail); },
+  'u-del': function (d) { ask('永久删除 ' + d.n + '？', '<p>答案、连胜、留言和得奖记录会一起删除，不能恢复。请输入昵称确认：</p><input type="text" id="cf" aria-label="输入昵称">', '永久删除', true, function () { api('POST', 'user', { id: +d.id, act: 'delete', confirm: $('#cf').value }).then(function () { shut(); U.d = null; toast('已删除'); return load(); }).catch(fail); }); },
+  'ban-from': function (d) { ask('停用 ' + d.n + '？', '<p>对方会马上退出登录，不能再登录，留言也不再显示。</p>', '停用', true, function () { shut(); api('POST', 'user', { id: +d.id, act: 'ban' }).then(function () { C.d = null; toast('已停用'); return load(); }).catch(fail); }); },
+  cm: function (d) { var go = function () { shut(); api('POST', 'comment', { id: +d.id, act: d.v }).then(function () { C.d = null; toast('已更新'); return load(); }).catch(fail); }; if (d.v === 'delete') ask('删除这条留言？', '<p>删除后不能恢复。只是不想让人看到，可以用「隐藏」。</p>', '删除', true, go); else go(); },
+  topic: function (d) { topicForm(S.topics.filter(function (t) { return t.id === d.id; })[0]); },
+  'topic-live': function (d) { var t = S.topics.filter(function (x) { return x.id === d.id; })[0]; post('topic', Object.assign({}, t, { live: !t.live }), t.live ? '已收起' : '已公开').catch(fail); },
+  'topic-up': function (d) { var ids = S.topics.map(function (t) { return t.id; }), i = ids.indexOf(d.id); if (i > 0) { ids.splice(i - 1, 0, ids.splice(i, 1)[0]); post('topic/order', { ids: ids }, '顺序已更新').catch(fail); } },
+  'topic-del': function (d) { var t = S.topics.filter(function (x) { return x.id === d.id; })[0]; ask('删除话题？', '<p>「' + e(t.title) + '」和 ' + t.n + ' 条留言会一起删除，不能恢复。只是换话题的话，用「收起」就好。</p>', '删除', true, function () { shut(); C.d = null; post('topic/delete', { id: d.id }, '已删除').catch(fail); }); },
+  'talk-add': function () { $('#talks').insertAdjacentHTML('beforeend', talkRow(['l', ''])); }, 'ev-add': function () { $('#evs').insertAdjacentHTML('beforeend', evRow({ type: 'ig', btn: '去看看' })); },
+  'row-del': function (d, el) { el.closest('[data-row]').remove(); }, 'row-up': function (d, el) { var r = el.closest('[data-row]'), p = r.previousElementSibling; if (p) r.parentNode.insertBefore(r, p); },
+  'notice-del': function (d) { post('notice/delete', { id: +d.id }, '已删除').catch(fail); }
+};
+var F = {
+  round: function (f) { return saveRound(f, false); },
+  score: function (f) { det = null; return post('round/result', { no: +f.dataset.no, q: +f.dataset.q, v: { h: +f.elements.h.value, a: +f.elements.a.value } }, '赛果已保存，连胜已更新').catch(fail); },
+  'user-search': function (f) { U.q = f.elements.q.value; U.s = f.elements.s.value; U.p = 0; U.d = null; draw(); }, 'cm-search': function (f) { C.q = f.elements.q.value; C.t = f.elements.t.value; C.p = 0; C.d = null; draw(); },
+  talk: function (f) { return post('talk', { talk: $$('[data-row]', f).map(function (r) { return [$('select', r).value, $('textarea', r).value]; }) }).catch(fail); },
+  events: function (f) { return post('events', { events: $$('[data-row]', f).map(function (r) { var o = {}; $$('[data-k]', r).forEach(function (x) { o[x.dataset.k] = x.value; }); return o; }) }).catch(fail); },
+  notice: function (f) { return post('notice', { title: f.elements.title.value, body: f.elements.body.value, link: f.elements.link.value }, '公告已发出').catch(fail); },
+  site: function (f) { var v = f.elements; return post('site', { org: v.org.value, email: v.email.value, telegram: v.telegram.value, winners: +v.winners.value, reserves: +v.reserves.value, signup: v.signup.checked, comments: v.comments.checked, sms_day: +v.sms_day.value, sms_cc: $$('[name=cc]:checked', f).map(function (x) { return x.value; }), badwords: v.badwords.value }).catch(fail); },
+  topic: function () { if (modalOk) modalOk(); }
+};
+document.addEventListener('click', function (ev) { var el = ev.target.closest('[data-a]'); if (!el || el.disabled) { if (ev.target.classList.contains('modal')) shut(); return; } ev.preventDefault(); A[el.dataset.a](el.dataset, el); });
+document.addEventListener('submit', function (ev) {
+  var f = ev.target; ev.preventDefault();
+  if (f.id === 'lf') { var b = $('button', f); b.disabled = true; api('POST', 'login', { password: $('#pw').value }).then(load).catch(function (x) { login(x.message); }); return; }
+  if (f.dataset.f === 'round') f.dataset.go = ev.submitter && ev.submitter.name === 'go' ? '1' : '';
+  var bs = $$('button', f); bs.forEach(function (x) { x.disabled = true; });
+  Promise.resolve(F[f.dataset.f](f)).then(function () { bs.forEach(function (x) { x.disabled = false; }); });
+});
+document.addEventListener('change', function (ev) { var t = ev.target; if (t.dataset.c === 'qtype') $('[data-o="' + t.dataset.i + '"]').hidden = t.value !== 'custom'; });
+document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') shut(); });
+var h = location.hash.slice(1); if (TABS.some(function (t) { return t[0] === h; })) tab = h;
+load().catch(function (x) { if (!(x.d && x.d.login)) login(x.message); });
+})();
+</script>
+</body>
+</html>

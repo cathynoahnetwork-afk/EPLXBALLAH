@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>登录 / 注册 · 英超同学会</title>
+<meta name="description" content="英超同学会 × Ball-lah 8 连胜挑战：每周两题，答齐就能抽 RM50 TNG Credit；连续答对 8 题，参加 iPhone 抽奖。">
+<link rel="icon" type="image/png" href="assets/img/ball-lah-mark.png">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&amp;family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFE000}
+a{color:inherit}a:hover{color:inherit}
+.lg{min-height:100vh;box-sizing:border-box;background:#FFE000;color:#101114;font-family:Inter,"Noto Sans SC",sans-serif;display:flex;flex-direction:column}
+.lg *{box-sizing:border-box}
+.lg sc-for,.lg sc-if{display:contents}
+.lg .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lg-top{max-width:1240px;width:100%;margin:0 auto;padding:20px 32px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.lg-lock{display:flex;align-items:center;gap:10px;text-decoration:none}
+.lg-lock-disc{width:48px;height:48px;border-radius:999px;background:#FFFFFF;display:grid;place-items:center;box-shadow:0 0 0 2px #101114}
+.lg-lock-disc img{width:82%;height:82%;object-fit:contain}
+.lg-lock-x{font-weight:800;font-size:16px}
+.lg-lock img.ep{width:52px;height:52px;object-fit:contain}
+.lg-skip{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 18px;border-radius:999px;background:#101114;color:#FFFFFF;font-family:"Noto Sans SC",sans-serif;font-size:15px;font-weight:700;text-decoration:none}
+.lg-skip svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.lg-main{flex:1;max-width:1240px;width:100%;margin:0 auto;padding:8px 32px 40px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:stretch}
+
+/* art panel */
+.lg-art{position:relative;z-index:1;overflow:visible;border-radius:32px;background:#101114;color:#FFFFFF;padding:44px 44px 0;display:flex;flex-direction:column;min-height:640px}
+.lg-art-k{align-self:flex-start;display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:999px;background:#FFE000;color:#101114;font-family:"Noto Sans SC",sans-serif;font-size:15px;font-weight:900}
+.lg-art-t{margin:22px 0 0;font-family:"Noto Sans SC",sans-serif;font-weight:900;font-size:64px;line-height:1.1;letter-spacing:-.02em;color:#FFE000}
+.lg-art-t em{font-style:normal;color:#FFFFFF}
+.lg-perks{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-direction:column;gap:14px;position:relative;z-index:2}
+.lg-perks li{display:flex;align-items:center;gap:12px;font-family:"Noto Sans SC",sans-serif;font-size:17px;line-height:24px;font-weight:700}
+.lg-perks i{flex:none;width:32px;height:32px;border-radius:10px;background:#26272C;display:grid;place-items:center;color:#FFE000}
+.lg-perks svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lg-chars{position:relative;margin:auto -44px 0;padding-top:28px;display:flex;justify-content:center;align-items:flex-end}
+/* 学长扒着方块底边：脸贴着底边，只有手指伸出方块外 */
+.lg-chars img{display:block;width:min(calc(100% - 48px),560px);height:auto;transform:translateY(8.41%)}
+@keyframes lgPeek{from{opacity:0;transform:translateY(calc(8.41% + 18px))}to{opacity:1;transform:translateY(8.41%)}}
+@media (prefers-reduced-motion:no-preference){.lg-chars img{animation:lgPeek .7s cubic-bezier(.22,1.3,.5,1) .35s both}}
+
+/* form card */
+.lg-card{border-radius:32px;background:#FFFFFF;padding:44px 44px 36px;display:flex;flex-direction:column}
+.lg-step{display:flex;flex-direction:column;flex:1}
+.lg-k{margin:0;font-family:"Noto Sans SC",sans-serif;font-size:15px;font-weight:700;color:#55565C}
+.lg-h{margin:6px 0 0;font-family:"Noto Sans SC",sans-serif;font-size:36px;line-height:46px;font-weight:900;color:#101114}
+.lg-sub{margin:8px 0 0;font-family:"Noto Sans SC",sans-serif;font-size:16px;line-height:26px;color:#55565C}
+.lg-sub b{color:#101114;font-family:Inter,"Noto Sans SC",sans-serif;font-weight:800;white-space:nowrap}
+.lg-lab{display:block;margin:28px 0 8px;font-family:"Noto Sans SC",sans-serif;font-size:15px;font-weight:700;color:#101114}
+.lg-phone{position:relative;display:flex;align-items:stretch;height:60px;border:2px solid #D4D4D8;border-radius:18px;background:#FFFFFF;transition:border-color .15s}
+.lg-phone:focus-within{border-color:#101114}
+.lg-phone.err{border-color:#D3171F}
+.lg-cc{flex:none;display:flex;align-items:center;gap:6px;padding:0 12px 0 18px;border:0;border-right:2px solid #E4E4E7;background:none;font-family:Inter,sans-serif;font-size:18px;font-weight:800;color:#101114;cursor:pointer;border-radius:16px 0 0 16px}
+.lg-cc svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.lg-cc.open svg{transform:rotate(180deg)}
+.lg-phone input{flex:1;min-width:0;border:0;outline:0;background:none;padding:0 16px;font-family:Inter,sans-serif;font-size:20px;font-weight:700;letter-spacing:.02em;color:#101114}
+.lg-phone input::placeholder{color:#A1A1AA;font-weight:600}
+.lg-ccl{position:absolute;left:-2px;top:calc(100% + 8px);z-index:5;width:260px;max-height:300px;overflow:auto;padding:6px;border-radius:18px;background:#101114;box-shadow:0 16px 40px rgba(16,17,20,.28);display:flex;flex-direction:column;gap:2px;animation:lgPop .2s cubic-bezier(.22,1,.36,1) both}
+.lg-ccl button{display:flex;align-items:center;justify-content:space-between;gap:12px;height:44px;padding:0 14px;border:0;border-radius:12px;background:none;color:#FFFFFF;font-family:"Noto Sans SC",sans-serif;font-size:15px;font-weight:700;cursor:pointer;text-align:left}
+.lg-ccl button b{font-family:Inter,sans-serif;font-weight:800;color:#FFE000}
+.lg-ccl button:hover,.lg-ccl button.on{background:#26272C}
+.lg-err{margin:8px 0 0;display:flex;align-items:flex-start;gap:6px;font-family:"Noto Sans SC",sans-serif;font-size:14px;line-height:20px;font-weight:700;color:#C8161D}
+.lg-err svg{flex:none;width:18px;height:18px;margin-top:1px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lg-agree{display:flex;align-items:flex-start;gap:10px;margin-top:20px;min-height:44px;font-family:"Noto Sans SC",sans-serif;font-size:14px;line-height:22px;color:#55565C;cursor:pointer}
+.lg-agree input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:#101114}
+.lg-agree a{color:#101114;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.lg-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:58px;margin-top:20px;border:0;border-radius:999px;background:#101114;color:#FFE000;font-family:"Noto Sans SC",sans-serif;font-size:18px;font-weight:900;text-decoration:none;cursor:pointer;transition:transform .15s}
+.lg-btn:active{transform:scale(.98)}
+.lg-btn:disabled{background:#E4E4E7;color:#71717A;cursor:not-allowed;transform:none}
+.lg-btn.o{background:#FFFFFF;color:#101114;box-shadow:inset 0 0 0 2px #101114}
+.lg-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.lg-note{margin:auto 0 0;padding-top:24px;font-family:"Noto Sans SC",sans-serif;font-size:14px;line-height:22px;color:#71717A;text-align:center}
+.lg-back{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;height:40px;margin:-8px 0 8px -10px;padding:0 12px 0 6px;border:0;border-radius:999px;background:none;font-family:"Noto Sans SC",sans-serif;font-size:15px;font-weight:700;color:#101114;cursor:pointer}
+.lg-back:hover{background:#F4F4F5}
+.lg-back svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+
+/* OTP boxes: one real input laid over six boxes */
+.lg-otp{position:relative;margin-top:28px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.lg-otp input{position:absolute;inset:0;z-index:2;width:100%;height:100%;border:0;outline:0;background:transparent;color:transparent;caret-color:transparent;font-size:16px;letter-spacing:3em;cursor:text}
+.lg-ob{height:68px;border:2px solid #D4D4D8;border-radius:16px;display:grid;place-items:center;font-family:Inter,sans-serif;font-size:30px;font-weight:800;color:#101114;background:#FFFFFF;transition:border-color .15s,background .15s}
+.lg-ob.fill{border-color:#101114}
+.lg-ob.cur{border-color:#101114;box-shadow:0 0 0 4px #FFE000}
+.lg-ob.cur::after{content:"";width:2px;height:30px;background:#101114;animation:lgBlink 1s steps(1) infinite}
+.lg-otp.err .lg-ob{border-color:#D3171F;color:#D3171F;animation:lgShake .4s}
+.lg-otp.ok .lg-ob{border-color:#101114;background:#FFE000}
+.lg-resend{margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:"Noto Sans SC",sans-serif;font-size:15px;color:#55565C}
+.lg-resend b{font-family:Inter,sans-serif;font-weight:800;color:#101114}
+.lg-link{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;font-family:"Noto Sans SC",sans-serif;font-size:15px;font-weight:700;color:#101114;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.lg-demo{margin:18px 0 0;padding:12px 14px;border-radius:14px;background:#FFF6C7;font-family:"Noto Sans SC",sans-serif;font-size:14px;line-height:22px;color:#101114}
+.lg-demo b{font-family:Inter,sans-serif}
+
+/* profile step */
+.lg-in{width:100%;height:58px;padding:0 18px;border:2px solid #D4D4D8;border-radius:18px;outline:0;background:#FFFFFF;font-family:"Noto Sans SC",sans-serif;font-size:18px;font-weight:700;color:#101114}
+.lg-in:focus{border-color:#101114}
+.lg-in.err{border-color:#D3171F}
+.lg-hint{margin:8px 0 0;font-family:"Noto Sans SC",sans-serif;font-size:14px;line-height:20px;color:#71717A}
+.lg-clubs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.lg-club{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:76px;padding:6px 4px;border:2px solid #E4E4E7;border-radius:16px;background:#FFFFFF;cursor:pointer;font-family:"Noto Sans SC",sans-serif;font-size:14px;line-height:18px;font-weight:700;color:#101114;transition:border-color .15s,background .15s}
+.lg-club img{width:30px;height:30px;object-fit:contain}
+.lg-club span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lg-clubs.err{border-radius:16px;box-shadow:0 0 0 2px #E31B23;outline-offset:4px}
+.lg-club:hover{border-color:#101114}
+.lg-club.on{border-color:#101114;background:#FFE000}
+.lg-two{display:flex;flex-direction:column;gap:2px;margin-top:20px}
+.lg-two .lg-btn{margin-top:0}
+.lg-two .lg-link{align-self:center}
+
+/* done */
+.lg-ok{width:84px;height:84px;border-radius:999px;background:#FFE000;display:grid;place-items:center;box-shadow:0 0 0 2px #101114;animation:lgPop .5s cubic-bezier(.34,1.56,.64,1) both}
+.lg-ok svg{width:42px;height:42px;stroke:#101114;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.lg-who{margin-top:22px;display:flex;align-items:center;gap:14px;padding:16px;border-radius:20px;background:#F4F4F5}
+.lg-who-av{flex:none;width:52px;height:52px;border-radius:999px;background:#101114;color:#FFE000;display:grid;place-items:center;font-family:"Noto Sans SC",sans-serif;font-size:22px;font-weight:900}
+.lg-who b{display:block;font-family:"Noto Sans SC",sans-serif;font-size:18px;font-weight:900}
+.lg-who small{display:flex;align-items:center;gap:6px;margin-top:2px;font-family:Inter,"Noto Sans SC",sans-serif;font-size:14px;color:#55565C}
+.lg-who small img{width:18px;height:18px;object-fit:contain}
+.lg-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+.lg-btns .lg-btn{margin-top:0}
+.lg-foot{max-width:1240px;width:100%;margin:0 auto;padding:0 32px 28px;font-family:"Noto Sans SC",sans-serif;font-size:14px;color:#3F3F46;text-align:center}
+
+@keyframes lgPop{from{opacity:0;scale:.9}to{opacity:1;scale:1}}
+@keyframes lgBlink{50%{opacity:0}}
+@keyframes lgShake{20%,60%{translate:-6px 0}40%,80%{translate:6px 0}}
+@keyframes lgIn{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+@media (prefers-reduced-motion:no-preference){.lg-step{animation:lgIn .45s cubic-bezier(.22,1,.36,1) both}.lg-art{animation:lgIn .6s cubic-bezier(.22,1,.36,1) both}}
+
+/* phone & small tablet: one column, short art banner on top */
+@media (max-width:900px){
+.lg-top{padding:14px 16px}
+.lg-lock-disc{width:40px;height:40px}
+.lg-lock img.ep{width:44px;height:44px}
+.lg-skip{height:40px;padding:0 14px;font-size:14px}
+.lg-main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;gap:12px;padding:0 12px 20px}
+.lg-art{min-height:0;height:auto;padding:22px 20px 0;border-radius:24px}
+.lg-art-k{height:30px;padding:0 12px;font-size:14px}
+.lg-art-t{margin-top:14px;font-size:30px;line-height:38px;max-width:none}
+.lg-art-t br{display:none}
+.lg-perks{display:none}
+.lg-chars{margin:16px -20px 0;padding-top:0}
+.lg-chars img{width:min(calc(100% - 32px),330px)}
+.lg-card{padding:28px 20px 24px;border-radius:24px}
+.lg-h{font-size:28px;line-height:38px}
+.lg-sub{font-size:15px;line-height:24px}
+.lg-lab{margin-top:22px}
+.lg-otp{gap:8px}
+.lg-ob{height:58px;font-size:26px;border-radius:14px}
+.lg-clubs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.lg-foot{padding:0 16px 20px}
+}
+/* [tr-only] */
+/* ===== 换页过场：黑色圆圈从中间展开 / 收开 ===== */
+.tr-ov{position:fixed;inset:0;z-index:2000;pointer-events:none;visibility:hidden;overflow:hidden}
+.tr-ov.on{visibility:visible;pointer-events:auto}
+.tr-c,.tr-h{position:absolute;left:50%;top:50%;width:0;height:0;border-radius:50%;transform:translate(-50%,-50%)}
+.tr-c{background:#101114;box-shadow:0 0 0 14px #FFE000}
+.tr-h{display:none;background:transparent;box-shadow:0 0 0 14px #FFE000,0 0 0 200vmax #101114}
+/* 离开：黑色圆圈从中间撑满画面 */
+.tr-ov.cover .tr-c{animation:trGrow .5s cubic-bezier(.7,0,.25,1) forwards}
+/* 到达：黑幕中间开一个圆洞，越开越大露出新页面 */
+.tr-ov.reveal .tr-c{display:none}
+.tr-ov.reveal .tr-h{display:block;animation:trOpen .58s cubic-bezier(.65,0,.3,1) .08s forwards}
+@keyframes trGrow{from{width:0;height:0}to{width:170vmax;height:170vmax}}
+@keyframes trOpen{from{width:0;height:0}to{width:170vmax;height:170vmax}}
+@media (max-width:767px){
+.tr-c{box-shadow:0 0 0 10px #FFE000}
+.tr-h{box-shadow:0 0 0 10px #FFE000,0 0 0 200vmax #101114}
+}
+@media (prefers-reduced-motion:reduce){.tr-ov{display:none}}
+/* [/tr-only] */
+/* ===== 头像：全站统一圆形；外圈是主队颜色的围巾条纹 ===== */
+.lg .av{position:relative;--avp:2px;--avg:1.5px;padding:var(--avp) !important;border:0 !important;border-radius:999px !important;box-shadow:none !important;color:transparent !important;font-size:0 !important;overflow:visible !important;box-sizing:border-box;background:repeating-conic-gradient(from -15deg,var(--c1,#101114) 0 30deg,var(--c2,#FFE000) 30deg 60deg) !important}
+.lg .av img:not(.av-cr){display:block;width:100%;height:100%;border-radius:999px;object-fit:cover;box-sizing:border-box;border:var(--avg) solid #FFFFFF;background:#FFFFFF}
+.lg .bl-av.sm.av{--avp:1.5px;--avg:1px}
+.lg .bl-av.xl.av,.lg .up-av.av,.lg .ly-photo.av,.lg .lb-pod-av .av{--avp:3px;--avg:2px}
+.lg .bl-av.lg.av,.lg .lb-row .lb-sq.av{--avp:2.5px;--avg:1.5px}
+.lg .av .av-cr{position:absolute;right:-4px;top:-4px;width:34%;height:34%;min-width:22px;min-height:22px;padding:3px;border-radius:999px;background:#FFFFFF;box-shadow:0 0 0 2px #101114;object-fit:contain;box-sizing:border-box}
+.cl-ARS{--c1:#EF0107;--c2:#FFFFFF}.cl-AVL{--c1:#670E36;--c2:#95BFE5}.cl-BOU{--c1:#DA291C;--c2:#101114}.cl-BRE{--c1:#E30613;--c2:#FFFFFF}.cl-BHA{--c1:#0057B8;--c2:#FFFFFF}.cl-BUR{--c1:#6C1D45;--c2:#99D6EA}.cl-CHE{--c1:#034694;--c2:#FFFFFF}.cl-COV{--c1:#59CBE8;--c2:#FFFFFF}.cl-CRY{--c1:#1B458F;--c2:#C4122E}.cl-EVE{--c1:#003399;--c2:#FFFFFF}.cl-FUL{--c1:#101114;--c2:#FFFFFF}.cl-HUL{--c1:#F5A12D;--c2:#101114}.cl-IPS{--c1:#3A64A3;--c2:#FFFFFF}.cl-LEE{--c1:#FFCD00;--c2:#1D428A}.cl-LEI{--c1:#003090;--c2:#FDBE11}.cl-LIV{--c1:#C8102E;--c2:#FFFFFF}.cl-MCI{--c1:#6CABDD;--c2:#FFFFFF}.cl-MUN{--c1:#DA291C;--c2:#101114}.cl-NEW{--c1:#101114;--c2:#FFFFFF}.cl-NFO{--c1:#DD0000;--c2:#FFFFFF}.cl-SOU{--c1:#D71920;--c2:#FFFFFF}.cl-SUN{--c1:#EB172B;--c2:#FFFFFF}.cl-TOT{--c1:#132257;--c2:#FFFFFF}.cl-WHU{--c1:#7A263A;--c2:#1BB1E7}.cl-WOL{--c1:#FDB913;--c2:#231F20}
+.lg-who-av.av{width:56px;height:56px}
+
+/* 选择头像（新用户资料） */
+.lg-avs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.lg-avs > sc-for{display:contents}
+.lg-avs.err{border-radius:16px;box-shadow:0 0 0 2px #E31B23;outline-offset:4px}
+.lg .lg-av{position:relative;display:block;width:100%;aspect-ratio:1;margin:0;padding:3px;border:0;border-radius:999px;background:#FFFFFF;box-shadow:inset 0 0 0 2px #E4E4E7;cursor:pointer;overflow:visible;box-sizing:border-box;transition:transform .15s ease}
+.lg .lg-av:hover{transform:translateY(-2px)}
+.lg-av img{display:block;width:100%;height:100%;border-radius:999px;object-fit:cover}
+.lg .lg-av.on{box-shadow:none}
+.lg .lg-av.on:not([class*="cl-"]){background:#101114 !important}
+.lg-av-ck{position:absolute;right:-3px;bottom:-3px;display:none;place-items:center;width:22px;height:22px;border-radius:999px;background:#FFE000;border:2px solid #101114;box-sizing:border-box}
+.lg-av-ck svg{width:12px;height:12px;stroke:#101114;fill:none;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
+.lg-av.on .lg-av-ck{display:grid}
+.lg-av-up{display:grid !important;place-items:center}
+.lg-av-up > sc-if{display:contents}
+.lg-av-up input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:1}
+.lg .lg-av-up:not(.on){background:#FAFAFA;box-shadow:inset 0 0 0 2px rgba(16,17,20,.3)}
+.lg-av-cam{display:flex;flex-direction:column;align-items:center;gap:1px;color:#101114;font-family:"Noto Sans SC",sans-serif}
+.lg-av-cam svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lg-av-cam small{font-size:14px;line-height:16px;font-weight:800}
+@media (max-width:900px){.lg-avs{gap:10px}}
+</style>
+<style>
+#lv-load{position:fixed;inset:0;z-index:3000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;background:#FFE000;color:#101114;font-family:"Noto Sans SC",sans-serif;text-align:center}
+#lv-load img{width:88px;height:88px;border-radius:999px;animation:lvP 1.1s ease-in-out infinite alternate}
+#lv-load.err img{display:none}#lv-load b{font-size:26px}#lv-load p{margin:0;max-width:460px;font-size:16px;line-height:28px}
+@keyframes lvP{to{transform:scale(1.1)}}
+@media (prefers-reduced-motion:reduce){#lv-load img{animation:none}}
+.lv-none{display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:260px;padding:32px 24px;text-align:center;font-family:"Noto Sans SC",sans-serif;color:#101114}
+.lv-none b{font-size:22px;line-height:32px;font-weight:900}.lv-none span{font-size:15px;line-height:24px;color:#52525B}
+html.lv-nohw .lv-none{display:flex}
+html.lv-nohw :is(.hq-track,.pk-track,.hq-qc-nav,.pk-qc-nav,.pk-qc-hint,.hq-qc-hint,.pk-locked,.hq-dots,.pk-dots){display:none !important}
+.lv-p{margin:0;padding:18px 4px;font-family:"Noto Sans SC",sans-serif;font-size:15px;line-height:24px;color:#52525B}
+.lv-p.dk{color:#D4D4D8}.lv-p.ct{text-align:center}
+.lv-empty{cursor:default !important}.lv-empty .lb-club,.lv-empty .lb-pod-score small{display:none}.lv-empty .bl-av{opacity:.55}
+.lv-legal{display:flex;gap:24px;margin:0}.y-foot-row{flex-wrap:wrap}@media (max-width:767px){.lv-legal{justify-content:center;width:100%}}
+.lb-arena .lv-p{order:50}
+.bl-app .lv-legal a{display:inline-flex;align-items:center;min-height:40px;font-family:"Noto Sans SC",sans-serif;font-size:14px;color:#A1A1AA;text-decoration:underline;text-underline-offset:4px}
+</style>
+</head>
+<body>
+<div id="lv-load"><img src="assets/img/epl-classmate-badge.png" alt="载入中"></div>
+<template id="dc-template" data-props='{"step":{"editor":"enum","options":["auto","phone","otp","profile","done"],"default":"auto"},"$preview":{"width":1440,"height":900}}'>
+<div class="lg">
+<header class="lg-top">
+<a class="lg-lock" href="{{ L.Main }}" aria-label="Ball-lah × 英超同学会 首页">
+<span class="lg-lock-disc"><img src="assets/img/ball-lah-mark.png" alt="Ball-lah"></span>
+<span class="lg-lock-x" aria-hidden="true">×</span>
+<img class="ep" src="assets/img/epl-classmate-logo.png" alt="英超同学会 EPL Classmate">
+</a>
+<a class="lg-skip" href="{{ L.Main }}">先逛逛<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+</header>
+
+<main class="lg-main">
+<section class="lg-art" aria-label="英超同学会">
+<span class="lg-art-k">英超同学会 · 開波啦！</span>
+<h2 class="lg-art-t">每周课业，<br><em>等你来挑战！</em></h2>
+<div class="lg-chars" aria-hidden="true">
+<img src="assets/img/xuezhang-peek-login.webp" alt="">
+</div>
+</section>
+
+<section class="lg-card" aria-label="登录 / 注册">
+
+<sc-if value="{{ isPhone }}" hint-placeholder-val="{{ true }}">
+<div class="lg-step">
+<p class="lg-k">登录 / 注册</p>
+<h1 class="lg-h">手机号登录</h1>
+<label class="lg-lab" for="lg-phone">手机号码</label>
+<div class="lg-phone {{ phoneCls }}">
+<button class="lg-cc {{ ccBtnCls }}" type="button" aria-haspopup="listbox" aria-expanded="{{ ccOpenA }}" aria-label="国家或地区区号，当前 {{ ccLabel }}" onClick="{{ toggleCc }}">{{ ccLabel }}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+<input id="lg-phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="13" placeholder="{{ phonePh }}" value="{{ phone }}" onChange="{{ onPhone }}">
+<sc-if value="{{ ccOpen }}" hint-placeholder-val="{{ false }}">
+<div class="lg-ccl" role="listbox" aria-label="选择国家或地区区号">
+<sc-for list="{{ ccs }}" as="c" hint-placeholder-count="8"><button class="{{ c.cls }}" type="button" role="option" aria-selected="{{ c.on }}" onClick="{{ c.pick }}">{{ c.name }}<b>+{{ c.code }}</b></button></sc-for>
+</div>
+</sc-if>
+</div>
+<sc-if value="{{ hasPhoneErr }}" hint-placeholder-val="{{ false }}"><p class="lg-err" role="alert"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>{{ phoneErr }}</p></sc-if>
+<label class="lg-agree"><input type="checkbox" checked="{{ agree }}" onChange="{{ toggleAgree }}"><span>我已阅读并同意 <a href="terms.html" target="_blank" rel="noopener">《用户协议》</a> 和 <a href="privacy.html" target="_blank" rel="noopener">《隐私政策》</a></span></label>
+<sc-if value="{{ hasAgreeErr }}" hint-placeholder-val="{{ false }}"><p class="lg-err" role="alert"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>请先勾选同意《用户协议》和《隐私政策》</p></sc-if>
+<button class="lg-btn" disabled="{{ sendDis }}" onClick="{{ sendCode }}">{{ sendLabel }}</button>
+
+</div>
+</sc-if>
+
+<sc-if value="{{ isOtp }}" hint-placeholder-val="{{ false }}">
+<div class="lg-step">
+<button class="lg-back" type="button" onClick="{{ backPhone }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>修改号码</button>
+<h1 class="lg-h">输入验证码</h1>
+<p class="lg-sub">已发送至 <b>{{ phoneFmt }}</b></p>
+<div class="lg-otp {{ otpCls }}">
+<input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="6 位短信验证码" value="{{ otp }}" onChange="{{ onOtp }}" onFocus="{{ otpFocus }}" onBlur="{{ otpBlur }}">
+<sc-for list="{{ boxes }}" as="b" hint-placeholder-count="6"><span class="lg-ob {{ b.cls }}" aria-hidden="true">{{ b.ch }}</span></sc-for>
+</div>
+<sc-if value="{{ hasOtpErr }}" hint-placeholder-val="{{ false }}"><p class="lg-err" role="alert"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>{{ otpErr }}</p></sc-if>
+<div class="lg-resend">
+<sc-if value="{{ cdOn }}" hint-placeholder-val="{{ true }}"><span><b>{{ cd }}</b> 秒后可重新发送</span></sc-if>
+<sc-if value="{{ cdOff }}" hint-placeholder-val="{{ false }}"><button class="lg-link" type="button" onClick="{{ resend }}">没收到？重新发送验证码</button></sc-if>
+</div>
+<button class="lg-btn" disabled="{{ verifyDis }}" onClick="{{ verify }}">{{ verifyLabel }}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isProfile }}" hint-placeholder-val="{{ false }}">
+<div class="lg-step">
+<p class="lg-k">最后一步</p>
+<h1 class="lg-h">欢迎加入英超同学会！</h1>
+<label class="lg-lab" for="lg-nick">昵称</label>
+<input id="lg-nick" class="lg-in {{ nickCls }}" maxlength="12" placeholder="例如：红魔阿凯" value="{{ nick }}" onChange="{{ onNick }}">
+<sc-if value="{{ hasNickErr }}" hint-placeholder-val="{{ false }}"><p class="lg-err" role="alert"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>{{ nickMsg }}</p></sc-if>
+<span class="lg-lab" id="lg-club-l">选择主队</span>
+<div class="lg-clubs {{ clubsCls }}" role="radiogroup" aria-labelledby="lg-club-l" aria-required="true">
+<sc-for list="{{ clubs }}" as="c" hint-placeholder-count="20"><button class="lg-club {{ c.cls }}" type="button" role="radio" aria-checked="{{ c.on }}" onClick="{{ c.pick }}"><img src="{{ c.logo }}" alt=""><span>{{ c.name }}</span></button></sc-for>
+</div>
+<sc-if value="{{ hasClubErr }}" hint-placeholder-val="{{ false }}"><p class="lg-err" role="alert"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>请选择你的主队</p></sc-if>
+<span class="lg-lab" id="lg-av-l">选择头像</span>
+<div class="lg-avs {{ avsCls }}" role="radiogroup" aria-labelledby="lg-av-l" aria-required="true">
+<sc-for list="{{ lgAvs }}" as="a" hint-placeholder-count="8"><button class="lg-av {{ a.cls }}" type="button" role="radio" aria-checked="{{ a.on }}" aria-label="{{ a.label }}" onClick="{{ a.pick }}"><img src="{{ a.src }}" alt="" draggable="false"><i class="lg-av-ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></i></button></sc-for>
+<label class="lg-av lg-av-up {{ avUpCls }}" aria-label="上传自己的照片"><input type="file" accept="image/*" onChange="{{ onAvFile }}"><sc-if value="{{ hasAvUp }}" hint-placeholder-val="{{ false }}"><img src="{{ avUpSrc }}" alt="" draggable="false"><i class="lg-av-ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></i></sc-if><sc-if value="{{ noAvUp }}" hint-placeholder-val="{{ true }}"><span class="lg-av-cam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></svg><small>上传</small></span></sc-if></label>
+</div>
+<sc-if value="{{ hasAvErr }}" hint-placeholder-val="{{ false }}"><p class="lg-err" role="alert"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>{{ avErrText }}</p></sc-if>
+<div class="lg-two">
+<button class="lg-btn" disabled="{{ saveDis }}" onClick="{{ saveProfile }}">{{ saveLabel }}</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+<div class="lg-step">
+<span class="lg-ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg></span>
+<h1 class="lg-h" style="margin-top:22px">{{ doneTitle }}</h1>
+<p class="lg-sub">{{ doneSub }}</p>
+<div class="lg-who"><span class="lg-who-av av {{ meAvCl }}"><img src="{{ meAvImg }}" alt=""></span><div><b>{{ meName }}</b><small><sc-if value="{{ hasClub }}" hint-placeholder-val="{{ true }}"><img src="{{ meClubLogo }}" alt=""></sc-if>{{ meLine }}</small></div></div>
+<div class="lg-btns">
+<a class="lg-btn" href="{{ goHref }}">{{ goLabel }}</a>
+<a class="lg-btn o" href="{{ L.Main }}">回首页</a>
+</div>
+<sc-if value="{{ isSigned }}" hint-placeholder-val="{{ false }}"><button class="lg-link" type="button" style="align-self:center;margin-top:12px" onClick="{{ logout }}">换个号码登录</button></sc-if>
+</div>
+</sc-if>
+
+</section>
+</main>
+
+<!-- [tr-only] -->
+<div class="tr-ov" aria-hidden="true">
+<div class="tr-c"></div>
+<div class="tr-h"></div>
+</div>
+<!-- [/tr-only] -->
+</div>
+</template>
+<script src="js/dc-lite.js"></script>
+<script src="js/live.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    // [tr-js]
+    // 换页过场：点站内链接时黑色圆圈从中间撑满画面；到新页面后圆圈从中间打开
+    try {
+      const trReduce = () => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
+      // 幕布挂在 body 上（复制页面里的模板），页面重画时不会被重置
+      const trOv = () => {
+        let ov = document.querySelector('body > .tr-ov.tr-live');
+        if (ov) return ov;
+        const tpl = document.querySelector('.tr-ov');
+        if (!tpl) return null;
+        ov = tpl.cloneNode(true); ov.classList.add('tr-live'); document.body.appendChild(ov);
+        return ov;
+      };
+      if (!window.__blTr) {
+        window.__blTr = true;
+        document.addEventListener('click', (e) => {
+          if (e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+          if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+          const href = a.getAttribute('href') || '';
+          if (!/\.html(\?|#|$)/.test(href) || /^([a-z]+:)?\/\//i.test(href)) return;
+          const here = location.pathname.split('/').pop() || 'index.html';
+          if (href.split('#')[0].split('?')[0] === here) return;
+          try { sessionStorage.setItem('bl_tr', String(Date.now())); } catch (x) {}
+          if (/\.dc\.html/.test(href) || trReduce()) return;
+          const ov = trOv();
+          if (!ov) return;
+          e.preventDefault();
+          ov.classList.remove('reveal'); ov.classList.add('on', 'cover');
+          setTimeout(() => { location.href = href; }, 540);
+        });
+        window.addEventListener('pageshow', (ev) => { if (!ev.persisted) return; const ov = document.querySelector('body > .tr-ov.tr-live'); if (ov) ov.classList.remove('on', 'cover', 'reveal'); });
+      }
+      const trReveal = (n) => {
+        if (!document.querySelector('.tr-ov')) { if (n < 40) requestAnimationFrame(() => trReveal(n + 1)); return; }
+        let t = 0;
+        try { t = +sessionStorage.getItem('bl_tr') || 0; if (t) sessionStorage.removeItem('bl_tr'); } catch (x) {}
+        if (!t || Date.now() - t > 3000 || trReduce()) return;
+        const ov = trOv();
+        if (!ov) return;
+        ov.classList.remove('cover'); ov.classList.add('on', 'reveal');
+        setTimeout(() => ov.classList.remove('on', 'reveal'), 720);
+      };
+      trReveal(0);
+    } catch (x) {}
+    // [/tr-js]
+    const p = this.props || {};
+    const auth = this.readAuth();
+    const forced = p.step && p.step !== 'auto' ? p.step : '';
+    const sample = forced === 'otp' || forced === 'profile' || forced === 'done';
+    this.state = {
+      step: forced || (auth ? 'done' : 'phone'),
+      signed: !forced && !!auth,
+      cc: '60', ccOpen: false,
+      phone: sample ? '123456789' : '', agree: false,
+      phoneErr: '', agreeErr: false,
+      otp: forced === 'otp' ? '48' : '', otpErr: '', otpOk: false, otpFocus: forced === 'otp',
+      sentAt: Date.now(), now: Date.now(),
+      nick: '', club: forced === 'profile' ? 'MUN' : '', nickErr: false,
+      isNew: forced === 'profile',
+      user: forced === 'done' ? { phone: '+60 12-345 6789', name: '阿凯', club: 'MUN' } : auth
+    };
+  }
+  componentDidMount() {
+    this.tick = setInterval(() => { if (this.state.step === 'otp') this.setState({ now: Date.now() }); }, 1000);
+  }
+  componentWillUnmount() { clearInterval(this.tick); clearTimeout(this.vt); }
+  // inside a phone artboard (mobile="yes") links go to the phone artboards, not the desktop ones
+  links() {
+    const p = this.props || {};
+    const m = p.mobile === 'yes' || p.mobile === true || p.mobile === 'true';
+    return m ? { Notifications: 'index.html', Main: 'index.html', Login: 'login.html', Predictions: 'predictions.html', Leaderboard: 'leaderboard.html', Profile: 'record.html', Rules: 'leaderboard.html', Community: 'index.html', Composer: 'index.html', PostDetail: 'index.html', TeamCommunity: 'index.html', PredictMatch: 'predictions.html', OfficialChallenge: 'predictions.html', Quiz: 'index.html', Missions: 'index.html' }
+             : { Notifications: 'index.html', Main: 'index.html', Login: 'login.html', Predictions: 'predictions.html', Leaderboard: 'leaderboard.html', Profile: 'record.html', Rules: 'leaderboard.html', Community: 'index.html', Composer: 'index.html', PostDetail: 'index.html', TeamCommunity: 'index.html', PredictMatch: 'predictions.html', OfficialChallenge: 'predictions.html', Quiz: 'index.html', Missions: 'index.html' };
+  }
+  // demo only: the signed-in user lives in this browser's localStorage
+  readAuth() { try { const v = JSON.parse(localStorage.getItem('bl_auth_v1') || 'null'); return v && v.phone ? v : null; } catch (e) { return null; } }
+  writeAuth(v) { try { if (v) localStorage.setItem('bl_auth_v1', JSON.stringify(v)); else localStorage.removeItem('bl_auth_v1'); } catch (e) {} }
+  users() { return {}; }
+  saveUser() {}
+  // country codes: +60 first
+  ccList() {
+    return [['60', '马来西亚'], ['65', '新加坡'], ['62', '印度尼西亚'], ['66', '泰国'], ['86', '中国大陆'], ['852', '中国香港'], ['886', '中国台湾'], ['44', '英国']];
+  }
+  normal(cc, raw) {
+    let d = String(raw || '').replace(/\D/g, '');
+    if (cc === '60' && d.startsWith('60') && d.length > 10) d = d.slice(2);
+    if ((cc === '60' || cc === '44' || cc === '66' || cc === '62') && d.startsWith('0')) d = d.slice(1);
+    return d;
+  }
+  valid(cc, d) {
+    if (cc === '60') return /^1\d{8,9}$/.test(d);
+    if (cc === '65') return /^[89]\d{7}$/.test(d);
+    if (cc === '852') return /^[4-9]\d{7}$/.test(d);
+    if (cc === '86') return /^1\d{10}$/.test(d);
+    return d.length >= 7 && d.length <= 12;
+  }
+  fmt(cc, d) {
+    if (cc === '60') return '+60 ' + (d.length === 10 ? d.slice(0, 2) + '-' + d.slice(2, 6) + ' ' + d.slice(6) : d.slice(0, 2) + '-' + d.slice(2, 5) + ' ' + d.slice(5));
+    if (cc === '65' || cc === '852') return '+' + cc + ' ' + d.slice(0, 4) + ' ' + d.slice(4);
+    if (cc === '86') return '+86 ' + d.slice(0, 3) + ' ' + d.slice(3, 7) + ' ' + d.slice(7);
+    return '+' + cc + ' ' + d;
+  }
+  errText(cc) {
+    if (cc === '60') return '请输入正确的马来西亚手机号，例如 12-345 6789';
+    if (cc === '65') return '请输入正确的新加坡手机号（8 位数字）';
+    return '请输入正确的手机号码';
+  }
+  finish(user, isNew) {
+    this.writeAuth(user);
+    this.setState({ user, step: 'done', isNew, signed: false, ccOpen: false });
+  }
+  renderVals() {
+    const L = this.links();
+    const s = this.state;
+    const CN = { ARS: '阿森纳', AVL: '阿斯顿维拉', BOU: '伯恩茅斯', BRE: '布伦特福德', BHA: '布莱顿', CHE: '切尔西', COV: '考文垂', CRY: '水晶宫', EVE: '埃弗顿', FUL: '富勒姆', HUL: '赫尔城', IPS: '伊普斯维奇', LEE: '利兹联', LIV: '利物浦', MCI: '曼城', MUN: '曼联', NEW: '纽卡斯尔', NFO: '诺丁汉森林', SUN: '桑德兰', TOT: '热刺' };
+    const LG = {"ARS": "assets/logos/ARS.webp", "AVL": "assets/logos/AVL.webp", "BOU": "assets/logos/BOU.webp", "BRE": "assets/logos/BRE.webp", "BHA": "assets/logos/BHA.webp", "CHE": "assets/logos/CHE.webp", "COV": "assets/logos/COV.webp", "CRY": "assets/logos/CRY.webp", "EVE": "assets/logos/EVE.webp", "FUL": "assets/logos/FUL.webp", "HUL": "assets/logos/HUL.webp", "IPS": "assets/logos/IPS.webp", "LEE": "assets/logos/LEE.webp", "LIV": "assets/logos/LIV.webp", "MCI": "assets/logos/MCI.webp", "MUN": "assets/logos/MUN.webp", "NEW": "assets/logos/NEW.webp", "NFO": "assets/logos/NFO.webp", "SUN": "assets/logos/SUN.webp", "TOT": "assets/logos/TOT.webp"};
+    const cc = s.cc;
+    const d = this.normal(cc, s.phone);
+    const key = cc + d;
+    const left = Math.max(0, 60 - Math.floor((s.now - s.sentAt) / 1000));
+    const otp = String(s.otp || '');
+    const u = s.user || {};
+    const meName = u.name || '球迷';
+
+    const ccs = this.ccList().filter((x) => BLL.ccOk(x[0])).map(([code, name]) => ({ code, name, on: code === cc ? 'true' : 'false', cls: code === cc ? 'on' : '', pick: () => this.setState({ cc: code, ccOpen: false, phoneErr: '' }) }));
+    const boxes = [0, 1, 2, 3, 4, 5].map((i) => ({ ch: otp[i] || '', cls: (otp[i] ? 'fill' : '') + (s.otpFocus && i === Math.min(otp.length, 5) && otp.length < 6 ? ' cur' : '') }));
+    const AVS = [['p1', 'assets/img/avatar-p1.jpg', '热血前锋'], ['p2', 'assets/img/avatar-p2.jpg', '肌肉后卫'], ['p3', 'assets/img/avatar-p3.jpg', '墨镜阔少'], ['p4', 'assets/img/avatar-p4.jpg', '战术眼镜仔'], ['p5', 'assets/img/avatar-p5.jpg', '时髦辣妹'], ['p6', 'assets/img/avatar-p6.jpg', '元气球迷妹'], ['p7', 'assets/img/avatar-p7.jpg', '丸子头少女'], ['p8', 'assets/img/avatar-p8.jpg', '老球迷阿伯']];
+    const ring = 'av ' + (s.club ? 'cl-' + s.club : '');
+    const lgAvs = AVS.map(([id, src, label]) => ({ id, src, label, on: s.avSel === id ? 'true' : 'false', cls: s.avSel === id ? 'on ' + ring : '', pick: () => this.setState({ avSel: id, avErr: '' }) }));
+    const onAvFile = (e) => {
+      const t = e && e.target, f = t && t.files && t.files[0];
+      if (!f) return;
+      const bad = () => this.setState({ avErr: '这张图片读不到，换一张试试' });
+      if (!/^image\//.test(f.type || '')) { this.setState({ avErr: '请选择图片文件' }); return; }
+      try {
+        const rd = new FileReader();
+        rd.onload = () => { const img = new Image(); img.onload = () => { try { const n = 320, c = document.createElement('canvas'), sz = Math.min(img.width, img.height); c.width = n; c.height = n; c.getContext('2d').drawImage(img, (img.width - sz) / 2, (img.height - sz) / 2, sz, sz, 0, 0, n, n); this.setState({ avUp: c.toDataURL('image/jpeg', 0.86), avSel: 'u', avErr: '' }); } catch (x) { bad(); } }; img.onerror = bad; img.src = rd.result; };
+        rd.onerror = bad; rd.readAsDataURL(f);
+      } catch (x) { bad(); }
+      try { t.value = ''; } catch (x) {}
+    };
+    const clubs = Object.keys(CN).map((code) => ({ code, name: CN[code], logo: LG[code], on: s.club === code ? 'true' : 'false', cls: s.club === code ? 'on' : '', pick: () => this.setState({ club: code, clubErr: false }) }));
+
+    const sendCode = () => {
+      if (!this.valid(cc, d)) { this.setState({ phoneErr: this.errText(cc), ccOpen: false }); return; }
+      if (!s.agree) { this.setState({ agreeErr: true, phoneErr: '', ccOpen: false }); return; }
+      BLL.sendCode(this, cc, d);
+    };
+    const doVerify = (code) => BLL.verify(this, cc, d, code);
+    const onOtp = (e) => {
+      const v = String((e && e.target ? e.target.value : e) || '').replace(/\D/g, '').slice(0, 6);
+      this.setState({ otp: v, otpErr: '' });
+      if (v.length === 6) doVerify(v);
+    };
+    const saveProfile = () => {
+      const n = String(s.nick || '').trim();
+      const badN = n.length < 2, badC = !s.club, badA = !s.avSel;
+      if (badN || badC || badA) { this.setState({ nickErr: badN, nickMsg: '', clubErr: badC, avErr: badA ? '请选择一个头像' : '' }); return; }
+      BLL.register(this, n);
+    };
+    const skipProfile = () => {};
+
+    // after signing in, send people back to the page they came from (static site), else to predictions
+    let back = '';
+    try {
+      const r = document.referrer ? new URL(document.referrer) : null;
+      if (r && r.origin === location.origin && /\.html$/.test(r.pathname) && !/login/.test(r.pathname)) back = r.pathname + r.search;
+    } catch (e) {}
+
+    return {
+      L,
+      lgAvs, onAvFile, avsCls: s.avErr ? 'err' : '', hasAvErr: !!s.avErr, avErrText: s.avErr || '',
+      hasAvUp: !!s.avUp, noAvUp: !s.avUp, avUpSrc: s.avUp || '', avUpCls: s.avSel === 'u' ? 'on ' + ring : '',
+      isPhone: s.step === 'phone', isOtp: s.step === 'otp', isProfile: s.step === 'profile', isDone: s.step === 'done', isSigned: s.step === 'done' && s.signed,
+      ccLabel: '+' + cc, ccOpen: s.ccOpen, ccOpenA: s.ccOpen ? 'true' : 'false', ccBtnCls: s.ccOpen ? 'open' : '',
+      toggleCc: () => this.setState({ ccOpen: !s.ccOpen }), ccs,
+      phone: s.phone, phonePh: cc === '60' ? '12-345 6789' : (cc === '65' ? '8123 4567' : '手机号码'),
+      onPhone: (e) => this.setState({ phone: String((e && e.target ? e.target.value : e) || '').replace(/[^\d\s-]/g, '').slice(0, 13), phoneErr: '' }),
+      phoneCls: s.phoneErr ? 'err' : '', hasPhoneErr: !!s.phoneErr, phoneErr: s.phoneErr,
+      agree: s.agree, toggleAgree: () => this.setState({ agree: !s.agree, agreeErr: false }), hasAgreeErr: s.agreeErr,
+      noop: (e) => { if (e && e.preventDefault) e.preventDefault(); },
+      sendDis: d.length < 6 || BLL.busy, sendCode, sendLabel: BLL.busy ? '发送中…' : '获取验证码', saveDis: BLL.busy, saveLabel: BLL.busy ? '正在注册…' : '完成，进入英超同学会', nickMsg: s.nickMsg && s.nickErr ? s.nickMsg : '昵称需要 2–12 个字',
+      phoneFmt: this.fmt(cc, d),
+      backPhone: () => this.setState({ step: 'phone', otp: '', otpErr: '' }),
+      otp, onOtp, otpFocus: () => this.setState({ otpFocus: true }), otpBlur: () => this.setState({ otpFocus: false }),
+      boxes, otpCls: s.otpErr ? 'err' : (s.otpOk ? 'ok' : ''), hasOtpErr: !!s.otpErr, otpErr: s.otpErr,
+      cd: left, cdOn: left > 0, cdOff: left <= 0,
+      resend: () => BLL.sendCode(this, cc, d, true),
+      verifyDis: otp.length < 6 || s.otpOk, verifyLabel: s.otpOk ? '验证中…' : '登录', verify: () => doVerify(otp),
+      nick: s.nick, onNick: (e) => this.setState({ nick: String((e && e.target ? e.target.value : e) || '').slice(0, 12), nickErr: false }),
+      nickCls: s.nickErr ? 'err' : '', hasNickErr: s.nickErr, noNickErr: !s.nickErr, hasClubErr: !!s.clubErr, clubsCls: s.clubErr ? 'err' : '',
+      clubs, saveProfile, skipProfile,
+      doneTitle: s.signed ? '你已经登录了' : (s.isNew ? '注册成功！' : '登录成功！'),
+      doneSub: s.signed ? '可以直接去写本周功课，也可以换个号码登录。' : (s.isNew ? '欢迎加入英超同学会，本周功课已经在等你了。' : '欢迎回来，本周功课已经更新。'),
+      meName, meIni: meName.charAt(0), hasClub: !!u.club, meClubLogo: u.club ? LG[u.club] : '',
+      meAvCl: 'cl-' + (u.club || ''), meAvImg: BLL.avLast(),
+      meLine: (u.club ? CN[u.club] + ' · ' : '') + (u.phone || ''),
+      goHref: back || L.Predictions, goLabel: back ? '继续刚才的页面' : '去写本周功课',
+      logout: () => { BLL.logout(); this.writeAuth(null); this.setState({ user: null, step: 'phone', signed: false, phone: '', otp: '' }); }
+    };
+  }
+}
+BLL.start(Component, {});
+</script>
+</body>
+</html>
