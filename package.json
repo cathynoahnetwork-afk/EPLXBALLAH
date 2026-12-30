@@ -3,6 +3,14 @@
   "version": "1.0.0",
   "private": true,
   "description": "英超同学会网站：前台、后台和接口",
-  "engines": { "node": "22.x" },
-  "dependencies": { "pg": "^8.13.0" }
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "pg": "^8.13.0"
+  }
 }

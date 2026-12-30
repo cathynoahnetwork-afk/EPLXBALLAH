@@ -235,7 +235,7 @@ const R = {
     return { ok: true, me: await meData(await db.one('select * from users where id=$1', [u.id])) };
   },
   'GET img': async (req, res, b, url) => {
-    // 话题和活动的配图：编号换了就是新图，所以可以一直存在浏览器和 Vercel 的快取
+    // 话题和活动的配图：编号换了就是新图，所以可以一直存在浏览器和主机的快取
     if (url.searchParams.get('k') === 'pic') {
       const p = await db.one('select ' + (url.searchParams.get('s') ? 'small' : 'data') + ' data from pics where id=$1', [String(url.searchParams.get('id') || '').slice(0, 40)]);
       if (!p) throw new Oops('找不到图片', 404);
@@ -319,8 +319,9 @@ module.exports = async function handler(req, res) {
     if (req.method === 'POST') {
       // 只收自己网站发来的请求
       if (!/^application\/json/i.test(req.headers['content-type'] || '')) throw new Oops('资料格式不对', 415);
-      const o = req.headers.origin;
-      if (o) { let h = ''; try { h = new URL(o).host; } catch (e) { h = ''; } if (h !== (req.headers['x-forwarded-host'] || req.headers.host)) throw new Oops('来源不对', 403); }
+      // 主机的代理有时会改写 Host，所以浏览器自己标明的 Sec-Fetch-Site 也算数（网页没办法伪造它）
+      const o = req.headers.origin, site = req.headers['sec-fetch-site'];
+      if (site ? site !== 'same-origin' : o) { let h = ''; try { h = new URL(o).host; } catch (e) { h = ''; } if (!h || ![req.headers['x-forwarded-host'], req.headers.host].includes(h)) throw new Oops('来源不对', 403); }
     } else if (req.method !== 'GET') throw new Oops('不支持', 405);
     await db.ensure();
     const b = req.method === 'POST' ? await body(req) : {};
@@ -332,7 +333,7 @@ module.exports = async function handler(req, res) {
   } catch (e) {
     if (res.writableEnded) return;
     if (e instanceof Oops) return json(res, e.status, { error: e.message, ...e.extra });
-    if (e && e.code === 'NO_DB') return json(res, 503, { error: '资料库还没接上：请到 Vercel → Storage 建立 Neon 资料库，再重新部署一次', nodb: true });
+    if (e && e.code === 'NO_DB') return json(res, 503, { error: '资料库还没接上：请在主机的 Environment Variables 填好 DATABASE_URL，再重新部署一次', nodb: true });
     console.error(e);
     json(res, 500, { error: '服务器出错了，请稍后再试' });
   }

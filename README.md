@@ -2,9 +2,21 @@
 
 这个文件夹是完整的网站：前台、后台、资料库程序都在里面。照顺序做就可以。
 
+## 从 Vercel 搬到 Hostinger（网站已经上线的话，看这一段就好）
+
+1. **更新代码**：解压 zip，把里面全部东西拖进原本的 GitHub repository 覆盖 → **Commit changes**。最外层要看得到 `server.js`。
+2. **抄资料库地址**：Vercel → **Storage** → 选资料库 → **Open in Neon** → **Connect** → 复制 `postgresql://` 开头那一串。
+3. **在 Hostinger 建网站**：**Websites** → 你的配套旁边 **Add website** → **I need a new site** → **Web app** → **Continue with temporary domain** → **Connect with GitHub** → 选 repository。
+4. **Build settings**：Framework 选 **Other**、Node version 选 **22.x**、Build command 选 **None**、Output directory 留空、**Entry file 填 `server.js`**。
+5. **Environment variables**：`DATABASE_URL`、`ADMIN_PASSWORD`、`MC_CUSTOMER_ID`、`MC_KEY`，然后 **Deploy**。
+6. **测试**：打开临时网址，登录、收短信、答题、后台各试一次。
+7. **接域名**：**Websites** → 这个网站 → **Connect domain** → 选买好的域名。
+8. Hostinger 的 **CDN 保持开启**，防刷短信要靠它认出访客的 IP。
+9. 新网址跑顺之后，到 Vercel **断开网站**就好。**不要删 Vercel 的 Storage，也不要 uninstall Neon**，不然用户资料会不见。
+
 ## A. 把网站放上去（第一次）
 
-1. **解压**这个 zip。打开解压后的文件夹，里面有 `api`、`lib`、`public` 三个文件夹，还有 `package.json`、`package-lock.json`、`vercel.json`、`README.md`。
+1. **解压**这个 zip。打开解压后的文件夹，里面有 `api`、`lib`、`public` 三个文件夹，还有 `server.js`、`package.json`、`package-lock.json`、`vercel.json`、`README.md`。
 2. 到 **GitHub** 开一个新的 repository：右上角 **+** → **New repository** → 名字填 `epl-classmate` → 选 **Private** → **Create repository**。
 3. 在新页面点 **uploading an existing file**。把第 1 步看到的所有东西**全选，一起拖进去**，等全部上传完，按 **Commit changes**。
    （要拖里面的东西，不要拖外面那个大文件夹。）
@@ -80,5 +92,5 @@ Message Central 的做法：
 ## 常见问题
 
 - **收不到短信**：看后台「总览」有没有红色的短信出错提示，通常是余额不足或 key 填错，提示会写出你填的是哪一种东西。
-- **忘记后台密码**：在 Vercel 改 `ADMIN_PASSWORD`，再 Redeploy。
-- **之后更新网站**：把新 zip 解压，全部拖进同一个 GitHub repository 覆盖，Vercel 会自动更新。用户资料在资料库里，不会不见。
+- **忘记后台密码**：在主机（Hostinger 或 Vercel）的 Environment Variables 改 `ADMIN_PASSWORD`，再重新部署。
+- **之后更新网站**：把新 zip 解压，全部拖进同一个 GitHub repository 覆盖，主机会自动更新。用户资料在资料库里，不会不见。
